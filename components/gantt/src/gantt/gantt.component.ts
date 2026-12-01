@@ -203,9 +203,6 @@ export let GanttComponent: DefineVueComponent<GanttModel> =  vueDefineComponent(
         filterByColumn(fieldName: string, filterOperator: string, filterValue: string | number | Object | boolean | number[] | string[] | Object[] | boolean[], predicate?: string, matchCase?: boolean, ignoreAccent?: boolean): void {
             return this.ej2Instances.filterByColumn(fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent);
         },
-        findColumnByField(columns: Object[], field: string): Object {
-            return this.ej2Instances.findColumnByField(columns, field);
-        },
         fitToProject(): void {
             return this.ej2Instances.fitToProject();
         },
@@ -439,7 +436,6 @@ export type GanttComponent = typeof ComponentBase & {
     expandByID(id: number | string): void;
     expandByIndex(index: number[] | number): void;
     filterByColumn(fieldName: string, filterOperator: string, filterValue: string | number | Object | boolean | number[] | string[] | Object[] | boolean[], predicate?: string, matchCase?: boolean, ignoreAccent?: boolean): void;
-    findColumnByField(columns: Object[], field: string): Object;
     fitToProject(): void;
     generateWBSCodes(flatDataCollection: Object[]): void;
     getCriticalTasks(): Object[];

@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## 35.2.15 (2026-12-01)
+
+### Spreadsheet
+
+#### Features
+
+- `#I891655` - Added support for exporting Spreadsheet workbooks in `Excel Binary Workbook (.xlsb)` format via server-side processing, enabling users to save workbooks as `.xlsb` files through the Save As menu and the save method.
+
 ## 35.1.46 (2026-11-11)
 
 ### Spreadsheet
