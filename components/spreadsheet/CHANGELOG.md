@@ -2,14 +2,6 @@
 
 ## [Unreleased]
 
-## 35.2.15 (2026-12-01)
-
-### Spreadsheet
-
-#### Features
-
-- `#I891655` - Added support for exporting Spreadsheet workbooks in `Excel Binary Workbook (.xlsb)` format via server-side processing, enabling users to save workbooks as `.xlsb` files through the Save As menu and the save method.
-
 ## 35.1.46 (2026-11-11)
 
 ### Spreadsheet
@@ -1414,7 +1406,15 @@ The Spreadsheet is an user interactive component to organize and analyze data in
 - **Save:** Provides option to save spreadsheet data as excel file.
 - **RTL:** Provides right-to-left mode which aligns content in the spreadsheet component from right to left.
 - **Localization:** Provides inherent support to localize the UI.
-- **Accessibility:** Provides with built-in accessibility support which helps to access all the spreadsheet component features using the keyboard, screen readers, or other assistive technology devices.## 27.1.48 (2024-09-18)
+- **Accessibility:** Provides with built-in accessibility support which helps to access all the spreadsheet component features using the keyboard, screen readers, or other assistive technology devices.## 35.2.15 (2026-12-01)
+
+### Spreadsheet
+
+#### Features
+
+- `#I891655` - Added support for exporting Spreadsheet workbooks in `Excel Binary Workbook (.xlsb)` format via server-side processing, enabling users to save workbooks as `.xlsb` files through the Save As menu and the save method.
+
+## 27.1.48 (2024-09-18)
 
 ### Spreadsheet
 

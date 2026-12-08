@@ -9,7 +9,7 @@ import { RibbonTabsDirective, RibbonTabDirective, RibbonTabsPlugin, RibbonTabPlu
 import { RibbonContextualTabsDirective, RibbonContextualTabDirective, RibbonContextualTabsPlugin, RibbonContextualTabPlugin } from './contextualtabs.directive'
 
 
-export const properties: string[] = ['isLazyUpdate', 'plugins', 'activeLayout', 'backStageMenu', 'contextualTabs', 'cssClass', 'enableKeyTips', 'enablePersistence', 'enableRtl', 'fileMenu', 'helpPaneTemplate', 'hideLayoutSwitcher', 'isMinimized', 'launcherIconCss', 'layoutSwitcherKeyTip', 'locale', 'selectedTab', 'tabAnimation', 'tabs', 'width', 'created', 'launcherIconClick', 'overflowPopupClose', 'overflowPopupOpen', 'ribbonCollapsing', 'ribbonExpanding', 'ribbonLayoutSwitched', 'tabSelected', 'tabSelecting'];
+export const properties: string[] = ['isLazyUpdate', 'plugins', 'activeLayout', 'backStageMenu', 'contextualTabs', 'cssClass', 'enableKeyTips', 'enablePersistence', 'enableRtl', 'enableWebMcp', 'fileMenu', 'helpPaneTemplate', 'hideLayoutSwitcher', 'isMinimized', 'launcherIconCss', 'layoutSwitcherKeyTip', 'locale', 'selectedTab', 'tabAnimation', 'tabs', 'webMcpSettings', 'width', 'beforeWebMcpToolExecute', 'created', 'launcherIconClick', 'overflowPopupClose', 'overflowPopupOpen', 'ribbonCollapsing', 'ribbonExpanding', 'ribbonLayoutSwitched', 'tabSelected', 'tabSelecting'];
 export const modelProps: string[] = [];
 
 export const testProp: any = getProps({props: properties});
@@ -136,6 +136,9 @@ export let RibbonComponent: DefineVueComponent<RibbonModel> =  vueDefineComponen
         getItem(itemId: string): Object {
             return this.ej2Instances.getItem(itemId);
         },
+        getWebMcpTools(toolNames?: string[]): Object[] {
+            return this.ej2Instances.getWebMcpTools(toolNames);
+        },
         hideGroup(groupID: string): void {
             return this.ej2Instances.hideGroup(groupID);
         },
@@ -216,6 +219,7 @@ export type RibbonComponent = typeof ComponentBase & {
     enableTab(tabId: string): void;
     getAppendToElement(): Object;
     getItem(itemId: string): Object;
+    getWebMcpTools(toolNames?: string[]): Object[];
     hideGroup(groupID: string): void;
     hideItem(itemId: string): void;
     hideTab(tabId: string, isContextual: boolean): void;
