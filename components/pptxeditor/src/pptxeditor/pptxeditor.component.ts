@@ -5,7 +5,7 @@ import { isUndefined } from '@syncfusion/ej2-base';
 import { PptxEditor, PptxEditorModel } from '@syncfusion/ej2-pptxeditor';
 
 
-export const properties: string[] = ['isLazyUpdate', 'plugins', 'ariaLabel', 'canRedo', 'canStartSlideShow', 'canUndo', 'chartRenderer', 'className', 'documentContent', 'documentPath', 'enableCopy', 'enableDownload', 'enableMagnification', 'enableNavigation', 'enablePersistence', 'enablePrint', 'enableRtl', 'enableSlideShow', 'enableTextSelection', 'enableThumbnail', 'enableToolbar', 'externalImagePolicy', 'fileName', 'fontResolution', 'fontSubstitutions', 'height', 'id', 'isLoading', 'isReady', 'locale', 'maxCompressionRatio', 'maxSinglePartBytes', 'maxUncompressedBytes', 'maxZipEntries', 'ribbonLayout', 'role', 'slideIndex', 'tabIndex', 'theme', 'thumbnailPanelVisible', 'thumbnailPanelWidth', 'watermarkText', 'width', 'zoom', 'created', 'currentSlideChanged', 'currentSlideNotesChanged', 'destroyed', 'documentLoad', 'hyperlinkClick', 'keyDown', 'loadFailed', 'loadProgress', 'notesPaneClosed', 'notesPaneOpened', 'presentationEnded', 'presentationStarted', 'presenterViewClosed', 'presenterViewOpened', 'slideChange', 'slideChanged', 'unsupportedElement', 'zoomChange'];
+export const properties: string[] = ['isLazyUpdate', 'plugins', 'ariaLabel', 'canRedo', 'canStartSlideShow', 'canUndo', 'className', 'documentContent', 'documentPath', 'enableCopy', 'enableDownload', 'enableEditor', 'enableMagnification', 'enableNavigation', 'enablePersistence', 'enablePrint', 'enableRtl', 'enableSlideDragAndDrop', 'enableSlideShow', 'enableTextSelection', 'enableThumbnail', 'enableToolbar', 'fileName', 'height', 'id', 'locale', 'ribbonLayout', 'role', 'slideIndex', 'tabIndex', 'theme', 'thumbnailPanelVisible', 'thumbnailPanelWidth', 'watermarkText', 'width', 'zoom', 'created', 'destroyed', 'documentLoad', 'historyChange', 'hyperlinkClick', 'keyDown', 'loadFailed', 'loadProgress', 'notesPaneClosed', 'notesPaneOpened', 'presentationEnded', 'presentationStarted', 'presenterViewClosed', 'presenterViewOpened', 'slideChange', 'slideChanged', 'unsupportedElement', 'zoomChange'];
 export const modelProps: string[] = ['slideIndex', 'thumbnailPanelVisible'];
 
 export const testProp: any = getProps({props: properties});
@@ -95,7 +95,7 @@ export let PptxEditorComponent: DefineVueComponent<PptxEditorModel> =  vueDefine
         trigger(eventName: string, eventProp: {[key:string]:Object}, successHandler?: Function): void {
             if(!isExecute) { this.models = !this.models ? this.ej2Instances.referModels : this.models }
             if ((eventName === 'change' || eventName === 'input') && this.models && (this.models.length !== 0)) {
-                let key: string[] = this.models.toString().match(/checked|value/) || [];
+                let key: string[] = this.models.toString().match(/checked|value|dataModel/) || [];
                 let propKey: string = key[0];
                 if (eventProp && key && !isUndefined(eventProp[propKey])) {
                     if (!isExecute) {
@@ -154,8 +154,8 @@ export let PptxEditorComponent: DefineVueComponent<PptxEditorModel> =  vueDefine
         disableRibbonTab(tabId: string): void {
             return this.ej2Instances.disableRibbonTab(tabId);
         },
-        download(): void {
-            return this.ej2Instances.download();
+        download(format?: string): void {
+            return this.ej2Instances.download(format);
         },
         enableRibbonGroup(groupId: string): void {
             return this.ej2Instances.enableRibbonGroup(groupId);
@@ -175,17 +175,11 @@ export let PptxEditorComponent: DefineVueComponent<PptxEditorModel> =  vueDefine
         fitWidth(): void {
             return this.ej2Instances.fitWidth();
         },
-        getFontProvider(): Object {
-            return this.ej2Instances.getFontProvider();
-        },
-        getFontResolutionReport(): Object {
-            return this.ej2Instances.getFontResolutionReport();
-        },
-        getNotRenderedElements(): Object {
-            return this.ej2Instances.getNotRenderedElements();
-        },
         goToSlide(index: number): void {
             return this.ej2Instances.goToSlide(index);
+        },
+        hideNotes(): void {
+            return this.ej2Instances.hideNotes();
         },
         hideRibbonGroup(groupId: string): void {
             return this.ej2Instances.hideRibbonGroup(groupId);
@@ -198,6 +192,9 @@ export let PptxEditorComponent: DefineVueComponent<PptxEditorModel> =  vueDefine
         },
         load(source: Object): Object {
             return this.ej2Instances.load(source);
+        },
+        newPresentation(): Object {
+            return this.ej2Instances.newPresentation();
         },
         nextSlide(): void {
             return this.ej2Instances.nextSlide();
@@ -229,11 +226,11 @@ export let PptxEditorComponent: DefineVueComponent<PptxEditorModel> =  vueDefine
         retryLoad(): Object {
             return this.ej2Instances.retryLoad();
         },
-        setFontSubstitution(originalName: string, substitute: Object | undefined): void {
-            return this.ej2Instances.setFontSubstitution(originalName, substitute);
-        },
         setZoom(percent: number): void {
             return this.ej2Instances.setZoom(percent);
+        },
+        showNotes(): void {
+            return this.ej2Instances.showNotes();
         },
         showRibbonGroup(groupId: string): void {
             return this.ej2Instances.showRibbonGroup(groupId);
@@ -289,21 +286,20 @@ export type PptxEditorComponent = typeof ComponentBase & {
     disableRibbonGroup(groupId: string): void;
     disableRibbonItem(itemId: string): void;
     disableRibbonTab(tabId: string): void;
-    download(): void;
+    download(format?: string): void;
     enableRibbonGroup(groupId: string): void;
     enableRibbonItem(itemId: string): void;
     enableRibbonTab(tabId: string): void;
     exitSlideShow(): void;
     fitToWindow(): void;
     fitWidth(): void;
-    getFontProvider(): Object;
-    getFontResolutionReport(): Object;
-    getNotRenderedElements(): Object;
     goToSlide(index: number): void;
+    hideNotes(): void;
     hideRibbonGroup(groupId: string): void;
     hideRibbonItem(itemId: string): void;
     hideRibbonTab(tabId: string): void;
     load(source: Object): Object;
+    newPresentation(): Object;
     nextSlide(): void;
     openFromArrayBuffer(data: Object | Object, fileName?: string): Object;
     openFromBase64(data: string, fileName?: string): Object;
@@ -314,8 +310,8 @@ export type PptxEditorComponent = typeof ComponentBase & {
     print(printWindow?: Object): void;
     renderThumbnailSlide(index: number, contentHost: Object): Object;
     retryLoad(): Object;
-    setFontSubstitution(originalName: string, substitute: Object | undefined): void;
     setZoom(percent: number): void;
+    showNotes(): void;
     showRibbonGroup(groupId: string): void;
     showRibbonItem(itemId: string): void;
     showRibbonTab(tabId: string): void;

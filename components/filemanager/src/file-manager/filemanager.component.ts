@@ -5,7 +5,7 @@ import { FileManager, FileManagerModel } from '@syncfusion/ej2-filemanager';
 import { ToolbarItemsDirective, ToolbarItemDirective, ToolbarItemsPlugin, ToolbarItemPlugin } from './toolbaritems.directive'
 
 
-export const properties: string[] = ['isLazyUpdate', 'plugins', 'ajaxSettings', 'allowDragAndDrop', 'allowMultiSelection', 'contextMenuSettings', 'cssClass', 'detailsViewSettings', 'enableHtmlSanitizer', 'enablePersistence', 'enableRangeSelection', 'enableRtl', 'enableVirtualization', 'enableWebMcp', 'fileSystemData', 'height', 'largeIconsTemplate', 'locale', 'navigationPaneSettings', 'navigationPaneTemplate', 'path', 'popupTarget', 'rootAliasName', 'searchSettings', 'selectedItems', 'showFileExtension', 'showHiddenItems', 'showItemCheckBoxes', 'showThumbnail', 'sortBy', 'sortComparer', 'sortOrder', 'toolbarItems', 'toolbarSettings', 'uploadSettings', 'view', 'webMcpSettings', 'width', 'beforeDelete', 'beforeDownload', 'beforeFolderCreate', 'beforeImageLoad', 'beforeMove', 'beforePopupClose', 'beforePopupOpen', 'beforeRename', 'beforeSend', 'beforeWebMcpToolExecute', 'created', 'delete', 'destroyed', 'failure', 'fileDragStart', 'fileDragStop', 'fileDragging', 'fileDropped', 'fileLoad', 'fileOpen', 'fileSelect', 'fileSelection', 'folderCreate', 'menuClick', 'menuClose', 'menuOpen', 'move', 'popupClose', 'popupOpen', 'rename', 'search', 'success', 'toolbarClick', 'toolbarCreate', 'uploadListCreate'];
+export const properties: string[] = ['isLazyUpdate', 'plugins', 'ajaxSettings', 'allowDragAndDrop', 'allowMultiSelection', 'contextMenuSettings', 'cssClass', 'detailsViewSettings', 'enableHtmlSanitizer', 'enablePersistence', 'enableRangeSelection', 'enableRtl', 'enableVirtualization', 'fileSystemData', 'height', 'largeIconsTemplate', 'locale', 'navigationPaneSettings', 'navigationPaneTemplate', 'path', 'popupTarget', 'rootAliasName', 'searchSettings', 'selectedItems', 'showFileExtension', 'showHiddenItems', 'showItemCheckBoxes', 'showThumbnail', 'sortBy', 'sortComparer', 'sortOrder', 'toolbarItems', 'toolbarSettings', 'uploadSettings', 'view', 'width', 'beforeDelete', 'beforeDownload', 'beforeFolderCreate', 'beforeImageLoad', 'beforeMove', 'beforePopupClose', 'beforePopupOpen', 'beforeRename', 'beforeSend', 'created', 'delete', 'destroyed', 'failure', 'fileDragStart', 'fileDragStop', 'fileDragging', 'fileDropped', 'fileLoad', 'fileOpen', 'fileSelect', 'fileSelection', 'folderCreate', 'menuClick', 'menuClose', 'menuOpen', 'move', 'popupClose', 'popupOpen', 'rename', 'search', 'success', 'toolbarClick', 'toolbarCreate', 'uploadListCreate'];
 export const modelProps: string[] = [];
 
 export const testProp: any = getProps({props: properties});
@@ -126,6 +126,9 @@ export let FileManagerComponent: DefineVueComponent<FileManagerModel> =  vueDefi
         filterFiles(filterData?: Object): void {
             return this.ej2Instances.filterFiles(filterData);
         },
+        getAllFiles(path?: string): Object[] {
+            return this.ej2Instances.getAllFiles(path);
+        },
         getMenuItemIndex(item: string): number {
             return this.ej2Instances.getMenuItemIndex(item);
         },
@@ -134,9 +137,6 @@ export let FileManagerComponent: DefineVueComponent<FileManagerModel> =  vueDefi
         },
         getToolbarItemIndex(item: string): number {
             return this.ej2Instances.getToolbarItemIndex(item);
-        },
-        getWebMcpTools(toolNames?: string[]): Object[] {
-            return this.ej2Instances.getWebMcpTools(toolNames);
         },
         openFile(id: string): void {
             return this.ej2Instances.openFile(id);
@@ -149,9 +149,6 @@ export let FileManagerComponent: DefineVueComponent<FileManagerModel> =  vueDefi
         },
         renameFile(id?: string, name?: string): void {
             return this.ej2Instances.renameFile(id, name);
-        },
-        restoreFocus(): void {
-            return this.ej2Instances.restoreFocus();
         },
         selectAll(): void {
             return this.ej2Instances.selectAll();
@@ -192,15 +189,14 @@ export type FileManagerComponent = typeof ComponentBase & {
     enableMenuItems(items: string[]): void;
     enableToolbarItems(items: string[]): void;
     filterFiles(filterData?: Object): void;
+    getAllFiles(path?: string): Object[];
     getMenuItemIndex(item: string): number;
     getSelectedFiles(): Object[];
     getToolbarItemIndex(item: string): number;
-    getWebMcpTools(toolNames?: string[]): Object[];
     openFile(id: string): void;
     refreshFiles(): void;
     refreshLayout(): void;
     renameFile(id?: string, name?: string): void;
-    restoreFocus(): void;
     selectAll(): void;
     traverseBackward(): void;
     uploadFiles(): void

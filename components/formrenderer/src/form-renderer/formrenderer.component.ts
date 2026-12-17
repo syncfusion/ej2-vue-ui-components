@@ -96,7 +96,7 @@ export let FormRendererComponent: DefineVueComponent<FormRendererModel> =  vueDe
         trigger(eventName: string, eventProp: {[key:string]:Object}, successHandler?: Function): void {
             if(!isExecute) { this.models = !this.models ? this.ej2Instances.referModels : this.models }
             if ((eventName === 'change' || eventName === 'input') && this.models && (this.models.length !== 0)) {
-                let key: string[] = this.models.toString().match(/checked|value/) || [];
+                let key: string[] = this.models.toString().match(/checked|value|dataModel/) || [];
                 let propKey: string = key[0];
                 if (eventProp && key && !isUndefined(eventProp[propKey])) {
                     if (!isExecute) {
@@ -134,8 +134,44 @@ export let FormRendererComponent: DefineVueComponent<FormRendererModel> =  vueDe
         getComponent(name: string): object | null {
             return this.ej2Instances.getComponent(name);
         },
+        getCurrentPageIndex(): number {
+            return this.ej2Instances.getCurrentPageIndex();
+        },
+        getFormData(): Object {
+            return this.ej2Instances.getFormData();
+        },
+        getHiddenFields(): string[] {
+            return this.ej2Instances.getHiddenFields();
+        },
+        getSchema(): Object | string | Object | null {
+            return this.ej2Instances.getSchema();
+        },
+        getValidationErrors(): Object {
+            return this.ej2Instances.getValidationErrors();
+        },
+        getVisibleFields(): string[] {
+            return this.ej2Instances.getVisibleFields();
+        },
+        goToPage(pageIndex: number): boolean {
+            return this.ej2Instances.goToPage(pageIndex);
+        },
+        resetForm(): void {
+            return this.ej2Instances.resetForm();
+        },
         setFieldValue(fieldName: string, value: any): void {
             return this.ej2Instances.setFieldValue(fieldName, value);
+        },
+        setFormData(data: Object): void {
+            return this.ej2Instances.setFormData(data);
+        },
+        submitForm(): void {
+            return this.ej2Instances.submitForm();
+        },
+        validate(): boolean {
+            return this.ej2Instances.validate();
+        },
+        validateField(fieldName: string): boolean {
+            return this.ej2Instances.validateField(fieldName);
         },
     }
 });
@@ -157,7 +193,19 @@ export type FormRendererComponent = typeof ComponentBase & {
         [key: string]: Object;
     }, successHandler?: Function): void;
     getComponent(name: string): object | null;
-    setFieldValue(fieldName: string, value: any): void
+    getCurrentPageIndex(): number;
+    getFormData(): Object;
+    getHiddenFields(): string[];
+    getSchema(): Object | string | Object | null;
+    getValidationErrors(): Object;
+    getVisibleFields(): string[];
+    goToPage(pageIndex: number): boolean;
+    resetForm(): void;
+    setFieldValue(fieldName: string, value: any): void;
+    setFormData(data: Object): void;
+    submitForm(): void;
+    validate(): boolean;
+    validateField(fieldName: string): boolean
 };
 
 export const FormRendererPlugin = {

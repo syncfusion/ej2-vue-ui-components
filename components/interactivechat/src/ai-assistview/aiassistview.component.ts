@@ -6,8 +6,8 @@ import { AIAssistView, AIAssistViewModel } from '@syncfusion/ej2-interactive-cha
 import { ViewsDirective, ViewDirective, ViewsPlugin, ViewPlugin } from './views.directive'
 
 
-export const properties: string[] = ['isLazyUpdate', 'plugins', 'activeView', 'attachmentSettings', 'bannerTemplate', 'blockTemplate', 'cssClass', 'enableAttachments', 'enablePersistence', 'enableRtl', 'enableScrollToBottom', 'enableStreaming', 'footerTemplate', 'footerToolbarSettings', 'height', 'itemTemplate', 'locale', 'mentions', 'prompt', 'promptIconCss', 'promptItemTemplate', 'promptPlaceholder', 'promptSuggestionItemTemplate', 'promptSuggestions', 'promptSuggestionsHeader', 'promptToolbarSettings', 'prompts', 'responseAnimationTemplate', 'responseIconCss', 'responseItemTemplate', 'responseToolbarSettings', 'showClearButton', 'showHeader', 'speechToTextSettings', 'telemetrySettings', 'textToSpeechSettings', 'toolbarSettings', 'views', 'width', 'attachmentRemoved', 'attachmentRemoving', 'attachmentUploadFailure', 'attachmentUploadSuccess', 'beforeAttachmentUpload', 'created', 'editableContextClicked', 'mentionSelect', 'promptChanged', 'promptRequest', 'stopRespondingClick'];
-export const modelProps: string[] = ['prompt'];
+export const properties: string[] = ['isLazyUpdate', 'plugins', 'activeConversationId', 'activeView', 'agentModeSettings', 'agents', 'allowConversationBranching', 'allowConversationExport', 'allowCustomConnectors', 'allowMessageQueue', 'allowTemporaryChat', 'allowToolArgumentEditing', 'askUser', 'assistantIcon', 'assistantName', 'attachmentSettings', 'autoHideMessageToolbar', 'bannerTemplate', 'budgetSettings', 'clientActions', 'colorScheme', 'composerTools', 'confirmExternalLinks', 'connectivityCheck', 'connectors', 'contextWindowSettings', 'conversationHistory', 'conversationStorage', 'cssClass', 'disclaimerContent', 'enableAttachments', 'enableFeedback', 'enablePermissionMode', 'enablePersistence', 'enableRtl', 'enableScrollToBottom', 'enableStreaming', 'enableSystemNotifications', 'followUpSuggestions', 'footerTemplate', 'footerToolbarSettings', 'generativeUi', 'getAuthToken', 'height', 'imageGeneration', 'instructions', 'layout', 'libraryLoaders', 'locale', 'maxTokens', 'maxToolRounds', 'mcpServers', 'models', 'notifyOnBackgroundCompletion', 'persistenceAdapter', 'planning', 'prompt', 'promptIconCss', 'promptItemTemplate', 'promptMaxLength', 'promptPlaceholder', 'promptSuggestionItemTemplate', 'promptSuggestions', 'promptSuggestionsHeader', 'promptToolbarSettings', 'prompts', 'provider', 'providers', 'reasoning', 'reasoningEffort', 'redactSensitiveData', 'responseAnimationTemplate', 'responseItemTemplate', 'responseToolbarSettings', 'selectedModel', 'serverUrl', 'showCheckpoints', 'showCitations', 'showClearButton', 'showConversationHistory', 'showDisclaimer', 'showFollowUpSuggestions', 'showHeader', 'showPlanProgress', 'showReasoning', 'showResponseAvatar', 'showResponseMetrics', 'showToolCalls', 'skills', 'speechToTextSettings', 'steering', 'subAgents', 'temperature', 'textToSpeechSettings', 'toolResultTemplates', 'toolbarSettings', 'tools', 'topK', 'trustedLinkDomains', 'uiTemplates', 'user', 'views', 'voiceSettings', 'webSearch', 'width', 'agentActivity', 'agentModeChange', 'assistEvent', 'attachmentRemoved', 'attachmentRemoving', 'attachmentUploadFailure', 'attachmentUploadSuccess', 'beforeAttachmentUpload', 'budgetExceeded', 'checkpointRestore', 'conversationChanged', 'conversationForked', 'conversationSave', 'conversationsCleared', 'created', 'customConnectorAdd', 'diffDecision', 'mentionSelect', 'messageQueued', 'messageSend', 'modelChange', 'planChanged', 'promptChanged', 'promptRequest', 'questionAnswered', 'responseComplete', 'responseError', 'responseFeedback', 'responseStart', 'steerRequest', 'stopRespondingClick', 'toolApproval', 'uiAction', 'viewChange', 'voiceModeChange'];
+export const modelProps: string[] = ['activeConversationId', 'selectedModel', 'activeView'];
 
 export const testProp: any = getProps({props: properties});
 export const props = testProp[0], watch = testProp[1], emitProbs: any = Object.keys(watch);
@@ -17,7 +17,7 @@ for (let props of modelProps) { emitProbs.push('update:'+props) }
 /**
  * Represents the Essential JS 2 VueJS AIAssistView Component
  * ```vue
- * <ejs-aiassistview ></ejs-aiassistview>
+ * <ejs-aiassistview></ejs-aiassistview>
  * ```
  */
 export let AIAssistViewComponent: DefineVueComponent<AIAssistViewModel> =  vueDefineComponent({
@@ -34,7 +34,7 @@ export let AIAssistViewComponent: DefineVueComponent<AIAssistViewModel> =  vueDe
             propKeys: properties as string[],
             models: modelProps as string[],
             hasChildDirective: true as boolean,
-            hasInjectedModules: true as boolean,
+            hasInjectedModules: false as boolean,
             tagMapper: {"e-views":"e-view"} as { [key: string]: Object },
             tagNameMapper: {} as Object,
             isVue3: !isExecute as boolean,
@@ -96,7 +96,7 @@ export let AIAssistViewComponent: DefineVueComponent<AIAssistViewModel> =  vueDe
         trigger(eventName: string, eventProp: {[key:string]:Object}, successHandler?: Function): void {
             if(!isExecute) { this.models = !this.models ? this.ej2Instances.referModels : this.models }
             if ((eventName === 'change' || eventName === 'input') && this.models && (this.models.length !== 0)) {
-                let key: string[] = this.models.toString().match(/checked|value/) || [];
+                let key: string[] = this.models.toString().match(/checked|value|dataModel/) || [];
                 let propKey: string = key[0];
                 if (eventProp && key && !isUndefined(eventProp[propKey])) {
                     if (!isExecute) {
@@ -131,20 +131,104 @@ export let AIAssistViewComponent: DefineVueComponent<AIAssistViewModel> =  vueDe
         custom(): void {
             this.updated();
         },
-        addPromptResponse(outputResponse: string | Object, isFinalUpdate: boolean, telemetryData?: Object): void {
-            return this.ej2Instances.addPromptResponse(outputResponse, isFinalUpdate, telemetryData);
+        addAttachments(files: Object[] | Object): void {
+            return this.ej2Instances.addAttachments(files);
+        },
+        addPromptResponse(response: string | Object, isFinalUpdate: boolean, details?: Object): void {
+            return this.ej2Instances.addPromptResponse(response, isFinalUpdate, details);
+        },
+        addResponseFile(file: Object): void {
+            return this.ej2Instances.addResponseFile(file);
+        },
+        clearQueue(): void {
+            return this.ej2Instances.clearQueue();
+        },
+        closeModal(): void {
+            return this.ej2Instances.closeModal();
+        },
+        createConversation(): string {
+            return this.ej2Instances.createConversation();
+        },
+        deleteAllConversations(): void {
+            return this.ej2Instances.deleteAllConversations();
+        },
+        deleteConversation(id: string): boolean {
+            return this.ej2Instances.deleteConversation(id);
         },
         destroy(): void {
             return this.ej2Instances.destroy();
         },
-        executePrompt(prompt: string): void {
+        executePrompt(prompt: string | Object[]): void {
             return this.ej2Instances.executePrompt(prompt);
+        },
+        executeTool(name: string, args?: undefined): Object {
+            return this.ej2Instances.executeTool(name, args);
+        },
+        exportConversation(format: string): string {
+            return this.ej2Instances.exportConversation(format);
+        },
+        failResponse(message: string): void {
+            return this.ej2Instances.failResponse(message);
+        },
+        focusPromptInput(): void {
+            return this.ej2Instances.focusPromptInput();
+        },
+        forkConversation(messageId?: string): string {
+            return this.ej2Instances.forkConversation(messageId);
+        },
+        getBranches(): Object[] {
+            return this.ej2Instances.getBranches();
+        },
+        getConversationUsage(): Object {
+            return this.ej2Instances.getConversationUsage();
+        },
+        getMessages(): undefined[] {
+            return this.ej2Instances.getMessages();
+        },
+        getRuntime(): Object {
+            return this.ej2Instances.getRuntime();
+        },
+        openBranchList(): void {
+            return this.ej2Instances.openBranchList();
+        },
+        openModal(): void {
+            return this.ej2Instances.openModal();
+        },
+        regenerateResponse(messageId?: string): void {
+            return this.ej2Instances.regenerateResponse(messageId);
+        },
+        registerClientAction(name: string, handler: Object, options?: Object): Object {
+            return this.ej2Instances.registerClientAction(name, handler, options);
         },
         registerToolUI(tool: Object): void {
             return this.ej2Instances.registerToolUI(tool);
         },
+        restoreCheckpoint(checkpointId: string): Object {
+            return this.ej2Instances.restoreCheckpoint(checkpointId);
+        },
         scrollToBottom(): void {
             return this.ej2Instances.scrollToBottom();
+        },
+        selectConversation(id: string): void {
+            return this.ej2Instances.selectConversation(id);
+        },
+        setOnline(online: boolean): void {
+            return this.ej2Instances.setOnline(online);
+        },
+        setPromptText(text: string): void {
+            return this.ej2Instances.setPromptText(text);
+        },
+        setQuotedText(text: string | null, sourceMessageId?: string): void {
+            return this.ej2Instances.setQuotedText(text, sourceMessageId);
+        },
+        startVoiceMode(): void {
+            return this.ej2Instances.startVoiceMode();
+        },
+        stopResponse(): void {
+            return this.ej2Instances.stopResponse();
+        },
+        stopVoiceMode(): void {
+            return this.ej2Instances.stopVoiceMode();
         },
     }
 });
@@ -165,11 +249,39 @@ export type AIAssistViewComponent = typeof ComponentBase & {
     trigger(eventName: string, eventProp: {
         [key: string]: Object;
     }, successHandler?: Function): void;
-    addPromptResponse(outputResponse: string | Object, isFinalUpdate: boolean, telemetryData?: Object): void;
+    addAttachments(files: Object[] | Object): void;
+    addPromptResponse(response: string | Object, isFinalUpdate: boolean, details?: Object): void;
+    addResponseFile(file: Object): void;
+    clearQueue(): void;
+    closeModal(): void;
+    createConversation(): string;
+    deleteAllConversations(): void;
+    deleteConversation(id: string): boolean;
     destroy(): void;
-    executePrompt(prompt: string): void;
+    executePrompt(prompt: string | Object[]): void;
+    executeTool(name: string, args?: undefined): Object;
+    exportConversation(format: string): string;
+    failResponse(message: string): void;
+    focusPromptInput(): void;
+    forkConversation(messageId?: string): string;
+    getBranches(): Object[];
+    getConversationUsage(): Object;
+    getMessages(): undefined[];
+    getRuntime(): Object;
+    openBranchList(): void;
+    openModal(): void;
+    regenerateResponse(messageId?: string): void;
+    registerClientAction(name: string, handler: Object, options?: Object): Object;
     registerToolUI(tool: Object): void;
-    scrollToBottom(): void
+    restoreCheckpoint(checkpointId: string): Object;
+    scrollToBottom(): void;
+    selectConversation(id: string): void;
+    setOnline(online: boolean): void;
+    setPromptText(text: string): void;
+    setQuotedText(text: string | null, sourceMessageId?: string): void;
+    startVoiceMode(): void;
+    stopResponse(): void;
+    stopVoiceMode(): void
 };
 
 export const AIAssistViewPlugin = {

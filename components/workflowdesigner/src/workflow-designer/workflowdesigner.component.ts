@@ -4,7 +4,7 @@ import { isNullOrUndefined, getValue } from '@syncfusion/ej2-base';
 import { WorkflowDesigner, WorkflowDesignerModel } from '@syncfusion/ej2-workflow-designer';
 
 
-export const properties: string[] = ['isLazyUpdate', 'plugins', 'aiAssistSettings', 'canvasToolbarSettings', 'connectionDefaults', 'enablePersistence', 'enableRtl', 'executionLogSettings', 'executionSettings', 'height', 'locale', 'propertyPanelSettings', 'stepCollectionSettings', 'stepDefaults', 'toolbarSettings', 'width', 'workflowSettings', 'workflowStepTemplate', 'aiAssistCompleted', 'aiAssistFailed', 'approvalRequested', 'beforeConnect', 'beforeItemRemove', 'beforeRequestSend', 'beforeStepExecute', 'created', 'credentialRequested', 'customExecutionRequested', 'executionCompleted', 'executionStarted', 'executionStepCompleted', 'executionStepFailed', 'executionStepStarted', 'notifyRequested', 'selectionChanged', 'workflowChanged'];
+export const properties: string[] = ['isLazyUpdate', 'plugins', 'aiAssistSettings', 'canvasSettings', 'canvasToolbarSettings', 'enablePersistence', 'enableRtl', 'executionLogSettings', 'executionSettings', 'getConnectionDefaults', 'getStepDefaults', 'height', 'locale', 'propertyPanelSettings', 'stepPaletteSettings', 'stepTemplate', 'toolbarSettings', 'width', 'aiAssistCompleted', 'aiAssistFailed', 'beforeConnect', 'beforeItemRemove', 'beforeRequestSend', 'beforeStepExecute', 'created', 'credentialRequested', 'customStepRequested', 'executionCompleted', 'executionStarted', 'executionStepCompleted', 'executionStepFailed', 'executionStepStarted', 'notificationRequested', 'selectionChanged', 'workflowChanged'];
 export const modelProps: string[] = [];
 
 export const testProp: any = getProps({props: properties});
@@ -92,26 +92,32 @@ export let WorkflowDesignerComponent: DefineVueComponent<WorkflowDesignerModel> 
         custom(): void {
             this.updated();
         },
+        addWorkflowItem(item: Object | Object | Object): boolean {
+            return this.ej2Instances.addWorkflowItem(item);
+        },
         destroy(): void {
             return this.ej2Instances.destroy();
         },
-        exportWorkflow(): string {
-            return this.ej2Instances.exportWorkflow();
+        loadWorkflow(fileOrJson: Object | string | Object): Object {
+            return this.ej2Instances.loadWorkflow(fileOrJson);
         },
-        importWorkflow(fileOrJson: Object | string | Object): Object {
-            return this.ej2Instances.importWorkflow(fileOrJson);
+        refreshStepTemplate(stepId?: string): void {
+            return this.ej2Instances.refreshStepTemplate(stepId);
         },
-        refreshWorkflowStepTemplate(stepId?: string): void {
-            return this.ej2Instances.refreshWorkflowStepTemplate(stepId);
+        removeWorkflowItem(id: string): boolean {
+            return this.ej2Instances.removeWorkflowItem(id);
         },
-        runExecution(context?: Object, selectedTriggerId?: string): Object {
-            return this.ej2Instances.runExecution(context, selectedTriggerId);
+        runWorkflow(context?: Object, selectedTriggerId?: string): Object {
+            return this.ej2Instances.runWorkflow(context, selectedTriggerId);
         },
-        showStepCollectionPalette(show: boolean): void {
-            return this.ej2Instances.showStepCollectionPalette(show);
+        saveWorkflow(): string {
+            return this.ej2Instances.saveWorkflow();
         },
-        stopExecution(): void {
-            return this.ej2Instances.stopExecution();
+        stopWorkflow(): void {
+            return this.ej2Instances.stopWorkflow();
+        },
+        toggleStepPalette(show?: boolean): void {
+            return this.ej2Instances.toggleStepPalette(show);
         },
         triggerWebhook(message: Object): Object {
             return this.ej2Instances.triggerWebhook(message);
@@ -141,13 +147,15 @@ export type WorkflowDesignerComponent = typeof ComponentBase & {
     trigger(eventName: string, eventProp: {
         [key: string]: Object;
     }, successHandler?: Function): void;
+    addWorkflowItem(item: Object | Object | Object): boolean;
     destroy(): void;
-    exportWorkflow(): string;
-    importWorkflow(fileOrJson: Object | string | Object): Object;
-    refreshWorkflowStepTemplate(stepId?: string): void;
-    runExecution(context?: Object, selectedTriggerId?: string): Object;
-    showStepCollectionPalette(show: boolean): void;
-    stopExecution(): void;
+    loadWorkflow(fileOrJson: Object | string | Object): Object;
+    refreshStepTemplate(stepId?: string): void;
+    removeWorkflowItem(id: string): boolean;
+    runWorkflow(context?: Object, selectedTriggerId?: string): Object;
+    saveWorkflow(): string;
+    stopWorkflow(): void;
+    toggleStepPalette(show?: boolean): void;
     triggerWebhook(message: Object): Object;
     updateWorkflowItem(id: string, changes: Object | Object | Object, silent?: boolean): boolean;
     validateWorkflow(): Object

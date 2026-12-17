@@ -9,6 +9,7 @@ import { SeriesCollectionDirective, SeriesDirective, SeriesCollectionPlugin, Ser
 import { StripLinesDirective, StripLineDirective, StripLinesPlugin, StripLinePlugin } from './striplines.directive'
 import { CategoriesDirective, CategoryDirective, CategoriesPlugin, CategoryPlugin } from './categories.directive'
 import { MultiLevelLabelsDirective, MultiLevelLabelDirective, MultiLevelLabelsPlugin, MultiLevelLabelPlugin } from './multilevellabels.directive'
+import { BreaksDirective, BreakDirective, BreaksPlugin, BreakPlugin } from './breaks.directive'
 import { AxesDirective, AxisDirective, AxesPlugin, AxisPlugin } from './axes.directive'
 import { RowsDirective, RowDirective, RowsPlugin, RowPlugin } from './rows.directive'
 import { ColumnsDirective, ColumnDirective, ColumnsPlugin, ColumnPlugin } from './columns.directive'
@@ -18,7 +19,7 @@ import { SelectedDataIndexesDirective, SelectedDataIndexDirective, SelectedDataI
 import { IndicatorsDirective, IndicatorDirective, IndicatorsPlugin, IndicatorPlugin } from './indicators.directive'
 
 
-export const properties: string[] = ['isLazyUpdate', 'plugins', 'accessibility', 'allowExport', 'allowMultiSelection', 'annotations', 'axes', 'background', 'backgroundImage', 'border', 'chartArea', 'columns', 'crosshair', 'currencyCode', 'dataSource', 'description', 'enableAnimation', 'enableAutoIntervalOnBothAxis', 'enableCanvas', 'enableExport', 'enableHtmlSanitizer', 'enablePersistence', 'enableRtl', 'enableSideBySidePlacement', 'enableSmartLabels', 'enableWebMcp', 'focusBorderColor', 'focusBorderMargin', 'focusBorderWidth', 'height', 'highlightColor', 'highlightMode', 'highlightPattern', 'indicators', 'isMultiSelect', 'isTransposed', 'legendSettings', 'locale', 'margin', 'noDataTemplate', 'palettes', 'primaryXAxis', 'primaryYAxis', 'rangeColorSettings', 'rows', 'selectedDataIndexes', 'selectionMode', 'selectionPattern', 'series', 'showDuplicateLabels', 'stackLabels', 'subTitle', 'subTitleStyle', 'tabIndex', 'theme', 'title', 'titleStyle', 'tooltip', 'useGroupingSeparator', 'webMcpSettings', 'width', 'zoomSettings', 'afterExport', 'animationComplete', 'annotationRender', 'axisLabelClick', 'axisLabelRender', 'axisMultiLabelRender', 'axisRangeCalculated', 'beforeExport', 'beforePrint', 'beforeResize', 'beforeWebMcpToolExecute', 'chartDoubleClick', 'chartMouseClick', 'chartMouseDown', 'chartMouseLeave', 'chartMouseMove', 'chartMouseUp', 'crosshairLabelRender', 'drag', 'dragComplete', 'dragEnd', 'dragStart', 'legendClick', 'legendRender', 'load', 'loaded', 'multiLevelLabelClick', 'onZooming', 'pointClick', 'pointDoubleClick', 'pointMove', 'pointRender', 'resized', 'scrollChanged', 'scrollEnd', 'scrollStart', 'selectionComplete', 'seriesRender', 'sharedTooltipRender', 'textRender', 'tooltipRender', 'zoomComplete'];
+export const properties: string[] = ['isLazyUpdate', 'plugins', 'accessibility', 'allowExport', 'allowMultiSelection', 'annotations', 'axes', 'background', 'backgroundImage', 'boostSettings', 'border', 'chartArea', 'columns', 'crosshair', 'currencyCode', 'dataSource', 'description', 'enableAnimation', 'enableAutoIntervalOnBothAxis', 'enableCanvas', 'enableExport', 'enableHtmlSanitizer', 'enablePersistence', 'enableRtl', 'enableSideBySidePlacement', 'enableSmartLabels', 'focusBorderColor', 'focusBorderMargin', 'focusBorderWidth', 'height', 'highlightColor', 'highlightMode', 'highlightPattern', 'indicators', 'isMultiSelect', 'isTransposed', 'legendSettings', 'locale', 'margin', 'noDataTemplate', 'palettes', 'primaryXAxis', 'primaryYAxis', 'rangeColorSettings', 'rows', 'selectedDataIndexes', 'selectionMode', 'selectionPattern', 'series', 'showDuplicateLabels', 'stackLabels', 'subTitle', 'subTitleStyle', 'tabIndex', 'theme', 'title', 'titleStyle', 'tooltip', 'useGroupingSeparator', 'width', 'zoomSettings', 'afterExport', 'animationComplete', 'annotationRender', 'axisBreakRender', 'axisLabelClick', 'axisLabelRender', 'axisMultiLabelRender', 'axisRangeCalculated', 'beforeExport', 'beforePrint', 'beforeResize', 'boostFallback', 'boostStateChanged', 'chartDoubleClick', 'chartMouseClick', 'chartMouseDown', 'chartMouseLeave', 'chartMouseMove', 'chartMouseUp', 'crosshairLabelRender', 'drag', 'dragComplete', 'dragEnd', 'dragStart', 'legendClick', 'legendRender', 'load', 'loaded', 'multiLevelLabelClick', 'onZooming', 'pointClick', 'pointDoubleClick', 'pointMove', 'pointRender', 'resized', 'scrollChanged', 'scrollEnd', 'scrollStart', 'selectionComplete', 'seriesRender', 'sharedTooltipRender', 'textRender', 'tooltipRender', 'zoomComplete'];
 export const modelProps: string[] = ['dataSource'];
 
 export const testProp: any = getProps({props: properties});
@@ -47,7 +48,7 @@ export let ChartComponent: DefineVueComponent<ChartModel> =  vueDefineComponent(
             models: modelProps as string[],
             hasChildDirective: true as boolean,
             hasInjectedModules: true as boolean,
-            tagMapper: {"e-series-collection":{"e-series":{"e-trendlines":"e-trendline","e-segments":"e-segment"}},"e-axes":{"e-axis":{"e-striplines":"e-stripline","e-multilevellabels":{"e-multilevellabel":{"e-categories":"e-category"}}}},"e-rows":"e-row","e-columns":"e-column","e-rangecolorsettings":"e-rangecolorsetting","e-annotations":"e-annotation","e-selecteddataindexes":"e-selecteddataindex","e-indicators":"e-indicator"} as { [key: string]: Object },
+            tagMapper: {"e-series-collection":{"e-series":{"e-trendlines":"e-trendline","e-segments":"e-segment"}},"e-axes":{"e-axis":{"e-striplines":"e-stripline","e-multilevellabels":{"e-multilevellabel":{"e-categories":"e-category"}},"e-breaks":"e-break"}},"e-rows":"e-row","e-columns":"e-column","e-rangecolorsettings":"e-rangecolorsetting","e-annotations":"e-annotation","e-selecteddataindexes":"e-selecteddataindex","e-indicators":"e-indicator"} as { [key: string]: Object },
             tagNameMapper: {"e-series-collection":"e-series","e-striplines":"e-stripLines","e-multilevellabels":"e-multiLevelLabels","e-rangecolorsettings":"e-rangeColorSettings","e-selecteddataindexes":"e-selectedDataIndexes"} as Object,
             isVue3: !isExecute as boolean,
             templateCollection: {} as any,
@@ -108,7 +109,7 @@ export let ChartComponent: DefineVueComponent<ChartModel> =  vueDefineComponent(
         trigger(eventName: string, eventProp: {[key:string]:Object}, successHandler?: Function): void {
             if(!isExecute) { this.models = !this.models ? this.ej2Instances.referModels : this.models }
             if ((eventName === 'change' || eventName === 'input') && this.models && (this.models.length !== 0)) {
-                let key: string[] = this.models.toString().match(/checked|value/) || [];
+                let key: string[] = this.models.toString().match(/checked|value|dataModel/) || [];
                 let propKey: string = key[0];
                 if (eventProp && key && !isUndefined(eventProp[propKey])) {
                     if (!isExecute) {
@@ -163,9 +164,6 @@ export let ChartComponent: DefineVueComponent<ChartModel> =  vueDefineComponent(
         },
         getLocalizedLabel(key: string): string {
             return this.ej2Instances.getLocalizedLabel(key);
-        },
-        getWebMcpTools(toolNames?: string[]): Object[] {
-            return this.ej2Instances.getWebMcpTools(toolNames);
         },
         hideCrosshair(): void {
             return this.ej2Instances.hideCrosshair();
@@ -223,7 +221,6 @@ export type ChartComponent = typeof ComponentBase & {
     destroy(): void;
     export(type: Object, fileName: string): void;
     getLocalizedLabel(key: string): string;
-    getWebMcpTools(toolNames?: string[]): Object[];
     hideCrosshair(): void;
     hideTooltip(): void;
     isSecondaryAxis(axis: Object): boolean;
@@ -254,6 +251,8 @@ export const ChartPlugin = {
         Vue.component(MultiLevelLabelsPlugin.name, MultiLevelLabelsDirective);
         Vue.component(CategoryPlugin.name, CategoryDirective);
         Vue.component(CategoriesPlugin.name, CategoriesDirective);
+        Vue.component(BreakPlugin.name, BreakDirective);
+        Vue.component(BreaksPlugin.name, BreaksDirective);
         Vue.component(RowPlugin.name, RowDirective);
         Vue.component(RowsPlugin.name, RowsDirective);
         Vue.component(ColumnPlugin.name, ColumnDirective);

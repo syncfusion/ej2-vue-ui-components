@@ -9,7 +9,7 @@ import { HeaderRowsDirective, HeaderRowDirective, HeaderRowsPlugin, HeaderRowPlu
 import { ToolbarItemsDirective, ToolbarItemDirective, ToolbarItemsPlugin, ToolbarItemPlugin } from './toolbaritems.directive'
 
 
-export const properties: string[] = ['isLazyUpdate', 'plugins', 'agendaDaysCount', 'allowClipboard', 'allowDragAndDrop', 'allowInline', 'allowKeyboardInteraction', 'allowMultiCellSelection', 'allowMultiDrag', 'allowMultiRowSelection', 'allowOverlap', 'allowResizing', 'allowSwiping', 'calendarMode', 'cellHeaderTemplate', 'cellTemplate', 'cssClass', 'currentTimeIndicatorSettings', 'currentView', 'dateFormat', 'dateHeaderTemplate', 'dateRangeTemplate', 'dayHeaderTemplate', 'editorFooterTemplate', 'editorHeaderTemplate', 'editorTemplate', 'enableAdaptiveUI', 'enableAllDayScroll', 'enableHtmlSanitizer', 'enablePersistence', 'enableRecurrenceValidation', 'enableRtl', 'enableWebMcp', 'endHour', 'eventDragArea', 'eventSettings', 'eventSpacing', 'firstDayOfWeek', 'firstMonthOfYear', 'group', 'groupSummary', 'headerIndentTemplate', 'headerRows', 'height', 'hideEmptyAgendaDays', 'locale', 'maxDate', 'minDate', 'monthHeaderTemplate', 'monthsCount', 'overscanCount', 'prerenderDialogs', 'quickInfoOnSelectionEnd', 'quickInfoTemplates', 'readonly', 'resourceHeaderTemplate', 'resources', 'rowAutoHeight', 'selectedDate', 'selectedResource', 'showHeaderBar', 'showQuickInfo', 'showTimeIndicator', 'showWeekNumber', 'showWeekend', 'startHour', 'summaryColumn', 'summaryRow', 'timeFormat', 'timeScale', 'timezone', 'timezoneDataSource', 'toolbarItems', 'views', 'webMcpSettings', 'weekRule', 'width', 'workDays', 'workHours', 'zoomLevel', 'zoomLevels', 'actionBegin', 'actionComplete', 'actionFailure', 'beforePaste', 'beforePrint', 'beforeWebMcpToolExecute', 'cellClick', 'cellDoubleClick', 'created', 'dataBinding', 'dataBound', 'destroyed', 'drag', 'dragStart', 'dragStop', 'eventClick', 'eventDoubleClick', 'eventRendered', 'excelExport', 'hover', 'moreEventsClick', 'navigating', 'popupClose', 'popupOpen', 'renderCell', 'renderSummaryCell', 'resizeStart', 'resizeStop', 'resizing', 'select', 'summaryCellClick', 'tooltipOpen', 'virtualScrollStart', 'virtualScrollStop'];
+export const properties: string[] = ['isLazyUpdate', 'plugins', 'agendaDaysCount', 'allowClipboard', 'allowDragAndDrop', 'allowInline', 'allowKeyboardInteraction', 'allowMultiCellSelection', 'allowMultiDrag', 'allowMultiRowSelection', 'allowOverlap', 'allowResizing', 'allowSwiping', 'calendarMode', 'cellHeaderTemplate', 'cellTemplate', 'cssClass', 'currentTimeIndicatorSettings', 'currentView', 'dateFormat', 'dateHeaderTemplate', 'dateRangeTemplate', 'dayHeaderTemplate', 'editorFooterTemplate', 'editorHeaderTemplate', 'editorTemplate', 'enableAdaptiveUI', 'enableAllDayScroll', 'enableHtmlSanitizer', 'enablePersistence', 'enableRecurrenceValidation', 'enableRtl', 'endHour', 'eventDragArea', 'eventDragRestriction', 'eventSettings', 'eventSpacing', 'firstDayOfWeek', 'firstMonthOfYear', 'group', 'groupSummary', 'headerIndentTemplate', 'headerRows', 'height', 'hideEmptyAgendaDays', 'locale', 'maxDate', 'minDate', 'monthHeaderTemplate', 'monthsCount', 'overscanCount', 'prerenderDialogs', 'quickInfoOnSelectionEnd', 'quickInfoTemplates', 'readonly', 'resourceHeaderTemplate', 'resources', 'rowAutoHeight', 'selectedDate', 'selectedResource', 'showHeaderBar', 'showQuickInfo', 'showTimeIndicator', 'showWeekNumber', 'showWeekend', 'startHour', 'summaryColumn', 'summaryRow', 'timeFormat', 'timeScale', 'timezone', 'timezoneDataSource', 'toolbarItems', 'undoRedoSettings', 'views', 'weekRule', 'width', 'workDays', 'workHours', 'zoomLevel', 'zoomLevels', 'actionBegin', 'actionComplete', 'actionFailure', 'beforePaste', 'beforePrint', 'cellClick', 'cellDoubleClick', 'created', 'dataBinding', 'dataBound', 'destroyed', 'drag', 'dragStart', 'dragStop', 'eventClick', 'eventDoubleClick', 'eventRendered', 'excelExport', 'hover', 'moreEventsClick', 'navigating', 'popupClose', 'popupOpen', 'renderCell', 'renderSummaryCell', 'resizeStart', 'resizeStop', 'resizing', 'scrollChange', 'select', 'summaryCellClick', 'tooltipOpen', 'virtualScrollStart', 'virtualScrollStop'];
 export const modelProps: string[] = ['currentView', 'selectedDate'];
 
 export const testProp: any = getProps({props: properties});
@@ -99,7 +99,7 @@ export let ScheduleComponent: DefineVueComponent<ScheduleModel> =  vueDefineComp
         trigger(eventName: string, eventProp: {[key:string]:Object}, successHandler?: Function): void {
             if(!isExecute) { this.models = !this.models ? this.ej2Instances.referModels : this.models }
             if ((eventName === 'change' || eventName === 'input') && this.models && (this.models.length !== 0)) {
-                let key: string[] = this.models.toString().match(/checked|value/) || [];
+                let key: string[] = this.models.toString().match(/checked|value|dataModel/) || [];
                 let propKey: string = key[0];
                 if (eventProp && key && !isUndefined(eventProp[propKey])) {
                     if (!isExecute) {
@@ -142,6 +142,9 @@ export let ScheduleComponent: DefineVueComponent<ScheduleModel> =  vueDefineComp
         },
         changeCurrentView(viewName: Object, viewIndex?: number): void {
             return this.ej2Instances.changeCurrentView(viewName, viewIndex);
+        },
+        clearUndoRedoHistory(): void {
+            return this.ej2Instances.clearUndoRedoHistory();
         },
         closeEditor(): void {
             return this.ej2Instances.closeEditor();
@@ -233,17 +236,20 @@ export let ScheduleComponent: DefineVueComponent<ScheduleModel> =  vueDefineComp
         getResourcesByIndex(index: number): Object {
             return this.ej2Instances.getResourcesByIndex(index);
         },
+        getScrollPosition(region: Object): Object {
+            return this.ej2Instances.getScrollPosition(region);
+        },
         getSelectedElements(): Object[] {
             return this.ej2Instances.getSelectedElements();
         },
         getSummaryCellDetails(element: Object): Object {
             return this.ej2Instances.getSummaryCellDetails(element);
         },
+        getUndoRedoHistory(): Object {
+            return this.ej2Instances.getUndoRedoHistory();
+        },
         getViewDates(type: Object): Object[] {
             return this.ej2Instances.getViewDates(type);
-        },
-        getWebMcpTools(toolNames?: string[]): Object[] {
-            return this.ej2Instances.getWebMcpTools(toolNames);
         },
         hideSpinner(): void {
             return this.ej2Instances.hideSpinner();
@@ -268,6 +274,12 @@ export let ScheduleComponent: DefineVueComponent<ScheduleModel> =  vueDefineComp
         },
         print(printOptions?: Object): void {
             return this.ej2Instances.print(printOptions);
+        },
+        redo(): void {
+            return this.ej2Instances.redo();
+        },
+        redoAll(): void {
+            return this.ej2Instances.redoAll();
         },
         refreshEvents(isRemoteRefresh: boolean): void {
             return this.ej2Instances.refreshEvents(isRemoteRefresh);
@@ -296,6 +308,9 @@ export let ScheduleComponent: DefineVueComponent<ScheduleModel> =  vueDefineComp
         scrollToResource(resourceId: string | number, groupName?: string): void {
             return this.ej2Instances.scrollToResource(resourceId, groupName);
         },
+        scrollToTarget(options: Object): void {
+            return this.ej2Instances.scrollToTarget(options);
+        },
         selectResourceByIndex(groupIndex: number): void {
             return this.ej2Instances.selectResourceByIndex(groupIndex);
         },
@@ -305,11 +320,20 @@ export let ScheduleComponent: DefineVueComponent<ScheduleModel> =  vueDefineComp
         setResourceCollections(resourceCol: Object[], isEventDataRefresh: boolean): void {
             return this.ej2Instances.setResourceCollections(resourceCol, isEventDataRefresh);
         },
+        setScrollPosition(options: Object): void {
+            return this.ej2Instances.setScrollPosition(options);
+        },
         setWorkHours(dates: Object[], start: string, end: string, groupIndex?: number): void {
             return this.ej2Instances.setWorkHours(dates, start, end, groupIndex);
         },
         showSpinner(): void {
             return this.ej2Instances.showSpinner();
+        },
+        undo(): void {
+            return this.ej2Instances.undo();
+        },
+        undoAll(): void {
+            return this.ej2Instances.undoAll();
         },
     }
 });
@@ -333,6 +357,7 @@ export type ScheduleComponent = typeof ComponentBase & {
     addEvent(data: Object | Object[]): void;
     addResource(resources: Object | Object[], name: string, index: number): void;
     changeCurrentView(viewName: Object, viewIndex?: number): void;
+    clearUndoRedoHistory(): void;
     closeEditor(): void;
     closeOverlapAlert(): void;
     closeQuickInfoPopup(): void;
@@ -363,10 +388,11 @@ export type ScheduleComponent = typeof ComponentBase & {
     getOccurrencesByRange(startTime: Object, endTime: Object): Object[];
     getResourceCollections(): Object[];
     getResourcesByIndex(index: number): Object;
+    getScrollPosition(region: Object): Object;
     getSelectedElements(): Object[];
     getSummaryCellDetails(element: Object): Object;
+    getUndoRedoHistory(): Object;
     getViewDates(type: Object): Object[];
-    getWebMcpTools(toolNames?: string[]): Object[];
     hideSpinner(): void;
     importICalendar(fileContent: Object | string): void;
     isSlotAvailable(startTime: Object | Object, endTime?: Object, groupIndex?: number): boolean;
@@ -375,6 +401,8 @@ export type ScheduleComponent = typeof ComponentBase & {
     openQuickInfoPopup(data: Object): void;
     paste(targetElement: Object): void;
     print(printOptions?: Object): void;
+    redo(): void;
+    redoAll(): void;
     refreshEvents(isRemoteRefresh: boolean): void;
     refreshLayout(): void;
     refreshSummary(cell?: Object | Object | Object): void;
@@ -384,11 +412,15 @@ export type ScheduleComponent = typeof ComponentBase & {
     saveEvent(data: Object | Object[], currentAction?: Object): void;
     scrollTo(hour: string, scrollDate?: Object): void;
     scrollToResource(resourceId: string | number, groupName?: string): void;
+    scrollToTarget(options: Object): void;
     selectResourceByIndex(groupIndex: number): void;
     setRecurrenceEditor(recurrenceEditor: Object): void;
     setResourceCollections(resourceCol: Object[], isEventDataRefresh: boolean): void;
+    setScrollPosition(options: Object): void;
     setWorkHours(dates: Object[], start: string, end: string, groupIndex?: number): void;
-    showSpinner(): void
+    showSpinner(): void;
+    undo(): void;
+    undoAll(): void
 };
 
 export const SchedulePlugin = {

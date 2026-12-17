@@ -13,21 +13,18 @@ The [Vue Grid](https://www.syncfusion.com/vue-ui-components/vue-grid?utm_source=
 <p align="center">
 Trusted by the world's leading companies
   <a href="https://www.syncfusion.com">
-    <img src="https://ej2.syncfusion.com/home/images/trusted_companies.png" alt="Trusted by top brands">
+    <img src="https://ej2.syncfusion.com/home/images/trusted_companies.png" alt="Bootstrap logo">
   </a>
 </p>
 
 > **Using this package with an AI coding agent**
 >
-> Before generating Syncfusion code, ask your AI coding agent to run the Syncfusion setup using the following prompt:
+> Before generating Syncfusion® code, ask your AI coding agent to run the Syncfusion® setup using the following prompt:
 >
 > ```text
-> Set up this project for Syncfusion before generating code. Fetch
-> and follow the official instructions at https://ai.syncfusion.com,
-> then report the detected platform, installed skill pack, MCP
-> status, and any required licensing action.
+> Set up this project for Syncfusion® before generating code. Fetch and follow the official instructions at https://ai.syncfusion.com/agent-setup/prompt.md, then report the detected platform, installed skill pack, MCP status, and any required licensing action.
 > ```
-> The setup detects your project’s platform and loads the appropriate Syncfusion skill pack. No Syncfusion account or MCP key is required to install or read Syncfusion agent skills.
+> The setup detects your project’s platform and loads the appropriate Syncfusion® skill pack. No Syncfusion® account or MCP key is required to install or read Syncfusion® agent skills.
 >
 > **Platform reference:** [https://ai.syncfusion.com/vue/llms.txt](https://ai.syncfusion.com/vue/llms.txt)
 
@@ -35,7 +32,7 @@ Trusted by the world's leading companies
 
 ### Create an Vue Application
 
-You can use [`Vue 3 with create-vue/Vite`](https://github.com/vuejs/vue-cli) to setup your Vue 3 applications.To install Vue CLI use the following commands.
+You can use [`Vue CLI`](https://github.com/vuejs/vue-cli) to setup your Vue 2 applications.To install Vue CLI use the following commands.
 
 ```bash
 npm install -g @vue/cli
@@ -195,7 +192,7 @@ Check the changelog [here](https://github.com/syncfusion/ej2-vue-ui-components/b
 
 > This is a commercial product and requires a paid license for possession or use. Syncfusion’s licensed software, including this component, is subject to the terms and conditions of Syncfusion's [EULA](https://www.syncfusion.com/eula/es/). To acquire a license for 140+ [Vue UI components](https://www.syncfusion.com/vue-components), you can [purchase](https://www.syncfusion.com/sales/products) or [start a free 30-day trial](https://www.syncfusion.com/account/manage-trials/start-trials).
 
-> A free community [license](https://www.syncfusion.com/products/communitylicense) is also available for companies and individuals whose organizations have less than $1M revenue, 5 or fewer developers, 10 or fewer employees, never greater than $3M outside capital.
+> A free community [license](https://www.syncfusion.com/products/communitylicense) is also available for companies and individuals whose organizations have less than $1 million USD in annual gross revenue and five or fewer developers.
 
 See [LICENSE FILE](https://github.com/syncfusion/ej2-vue-ui-components/blob/master/license?utm_source=npm&utm_medium=listing&utm_campaign=vue-grid-npm) for more info.
 

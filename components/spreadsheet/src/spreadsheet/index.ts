@@ -7,6 +7,7 @@ export { ColumnsDirective, ColumnDirective, ColumnsPlugin, ColumnPlugin } from '
 export { RangesDirective, RangeDirective, RangesPlugin, RangePlugin } from './ranges.directive';
 export { ConditionalFormatsDirective, ConditionalFormatDirective, ConditionalFormatsPlugin, ConditionalFormatPlugin } from './conditionalformats.directive';
 export { FormControlsDirective, FormControlDirective, FormControlsPlugin, FormControlPlugin } from './formcontrols.directive';
+export { ShapesDirective, ShapeDirective, ShapesPlugin, ShapePlugin } from './shapes.directive';
 export { SheetsDirective, SheetDirective, SheetsPlugin, SheetPlugin } from './sheets.directive';
 export { DefinedNamesDirective, DefinedNameDirective, DefinedNamesPlugin, DefinedNamePlugin } from './definednames.directive';
 export { SpreadsheetComponent, SpreadsheetPlugin } from './spreadsheet.component';

@@ -11,11 +11,12 @@ import { ColumnsDirective, ColumnDirective, ColumnsPlugin, ColumnPlugin } from '
 import { RangesDirective, RangeDirective, RangesPlugin, RangePlugin } from './ranges.directive'
 import { ConditionalFormatsDirective, ConditionalFormatDirective, ConditionalFormatsPlugin, ConditionalFormatPlugin } from './conditionalformats.directive'
 import { FormControlsDirective, FormControlDirective, FormControlsPlugin, FormControlPlugin } from './formcontrols.directive'
+import { ShapesDirective, ShapeDirective, ShapesPlugin, ShapePlugin } from './shapes.directive'
 import { SheetsDirective, SheetDirective, SheetsPlugin, SheetPlugin } from './sheets.directive'
 import { DefinedNamesDirective, DefinedNameDirective, DefinedNamesPlugin, DefinedNamePlugin } from './definednames.directive'
 
 
-export const properties: string[] = ['isLazyUpdate', 'plugins', 'activeSheetIndex', 'aiAssistSettings', 'allowAutoFill', 'allowCellFormatting', 'allowChart', 'allowConditionalFormat', 'allowDataValidation', 'allowDelete', 'allowEditing', 'allowFiltering', 'allowFindAndReplace', 'allowFormControl', 'allowFreezePane', 'allowHyperlink', 'allowImage', 'allowInsert', 'allowMerge', 'allowNumberFormatting', 'allowOpen', 'allowPrint', 'allowResizing', 'allowSave', 'allowScrolling', 'allowSorting', 'allowUndoRedo', 'allowWrap', 'author', 'autoFillSettings', 'calculationMode', 'cellStyle', 'cssClass', 'currencyCode', 'definedNames', 'enableAIAssist', 'enableClipboard', 'enableCollaborativeEditing', 'enableContextMenu', 'enableKeyboardNavigation', 'enableKeyboardShortcut', 'enableNotes', 'enablePersistence', 'enableRtl', 'enableWebMcp', 'height', 'isProtected', 'listSeparator', 'locale', 'openSettings', 'openUrl', 'password', 'saveUrl', 'scrollSettings', 'selectionSettings', 'sheets', 'showAggregate', 'showCommentsPane', 'showFormulaBar', 'showRibbon', 'showSheetTabs', 'webMcpSettings', 'width', 'actionBegin', 'actionComplete', 'afterHyperlinkClick', 'afterHyperlinkCreate', 'beforeCellFormat', 'beforeCellRender', 'beforeCellSave', 'beforeCellUpdate', 'beforeConditionalFormat', 'beforeDataBound', 'beforeHyperlinkClick', 'beforeHyperlinkCreate', 'beforeOpen', 'beforeSave', 'beforeSelect', 'beforeSort', 'beforeWebMcpToolExecute', 'cellEdit', 'cellEdited', 'cellEditing', 'cellSave', 'contextMenuBeforeClose', 'contextMenuBeforeOpen', 'contextMenuItemSelect', 'created', 'dataBound', 'dataSourceChanged', 'dialogBeforeOpen', 'fileMenuBeforeClose', 'fileMenuBeforeOpen', 'fileMenuItemSelect', 'openComplete', 'openFailure', 'promptRequest', 'promptResponse', 'queryCellInfo', 'saveComplete', 'select', 'sortComplete'];
+export const properties: string[] = ['isLazyUpdate', 'plugins', 'activeSheetIndex', 'aiAssistSettings', 'allowAutoFill', 'allowCellFormatting', 'allowChart', 'allowConditionalFormat', 'allowDataValidation', 'allowDelete', 'allowEditing', 'allowFiltering', 'allowFindAndReplace', 'allowFormControl', 'allowFreezePane', 'allowHyperlink', 'allowImage', 'allowInsert', 'allowMerge', 'allowNumberFormatting', 'allowOpen', 'allowPrint', 'allowResizing', 'allowSave', 'allowScrolling', 'allowShape', 'allowSorting', 'allowUndoRedo', 'allowWrap', 'author', 'autoFillSettings', 'calculationMode', 'cellStyle', 'cssClass', 'currencyCode', 'definedNames', 'enableAIAssist', 'enableClipboard', 'enableCollaborativeEditing', 'enableContextMenu', 'enableKeyboardNavigation', 'enableKeyboardShortcut', 'enableNotes', 'enablePersistence', 'enableRtl', 'height', 'isProtected', 'listSeparator', 'locale', 'openSettings', 'openUrl', 'password', 'saveUrl', 'scrollSettings', 'selectionSettings', 'sheets', 'showAggregate', 'showCommentsPane', 'showFormulaBar', 'showRibbon', 'showSheetTabs', 'width', 'actionBegin', 'actionComplete', 'afterHyperlinkClick', 'afterHyperlinkCreate', 'beforeCellFormat', 'beforeCellRender', 'beforeCellSave', 'beforeCellUpdate', 'beforeConditionalFormat', 'beforeDataBound', 'beforeHyperlinkClick', 'beforeHyperlinkCreate', 'beforeOpen', 'beforeSave', 'beforeSelect', 'beforeSort', 'cellEdit', 'cellEdited', 'cellEditing', 'cellSave', 'contextMenuBeforeClose', 'contextMenuBeforeOpen', 'contextMenuItemSelect', 'created', 'dataBound', 'dataSourceChanged', 'dialogBeforeOpen', 'fileMenuBeforeClose', 'fileMenuBeforeOpen', 'fileMenuItemSelect', 'openComplete', 'openFailure', 'promptRequest', 'promptResponse', 'queryCellInfo', 'saveComplete', 'select', 'sortComplete'];
 export const modelProps: string[] = [];
 
 export const testProp: any = getProps({props: properties});
@@ -43,7 +44,7 @@ export let SpreadsheetComponent: DefineVueComponent<SpreadsheetModel> =  vueDefi
             models: modelProps as string[],
             hasChildDirective: true as boolean,
             hasInjectedModules: true as boolean,
-            tagMapper: {"e-sheets":{"e-sheet":{"e-rows":{"e-row":{"e-cells":{"e-cell":{"e-images":"e-image","e-charts":"e-chart","e-richtexts":"e-richtext"}}}},"e-columns":"e-column","e-ranges":"e-range","e-conditionalformats":"e-conditionalformat","e-formcontrols":"e-formcontrol"}},"e-definednames":"e-definedname"} as { [key: string]: Object },
+            tagMapper: {"e-sheets":{"e-sheet":{"e-rows":{"e-row":{"e-cells":{"e-cell":{"e-images":"e-image","e-charts":"e-chart","e-richtexts":"e-richtext"}}}},"e-columns":"e-column","e-ranges":"e-range","e-conditionalformats":"e-conditionalformat","e-formcontrols":"e-formcontrol","e-shapes":"e-shape"}},"e-definednames":"e-definedname"} as { [key: string]: Object },
             tagNameMapper: {"e-images":"e-image","e-charts":"e-chart","e-richtexts":"e-richText","e-conditionalformats":"e-conditionalFormats","e-formcontrols":"e-formControls","e-definednames":"e-definedNames"} as Object,
             isVue3: !isExecute as boolean,
             templateCollection: {} as any,
@@ -181,11 +182,17 @@ export let SpreadsheetComponent: DefineVueComponent<SpreadsheetModel> =  vueDefi
         deleteImage(id: string, range?: string): void {
             return this.ej2Instances.deleteImage(id, range);
         },
+        deleteShape(id: string, sheet?: number | string): void {
+            return this.ej2Instances.deleteShape(id, sheet);
+        },
         deselectChart(): void {
             return this.ej2Instances.deselectChart();
         },
         deselectImage(): void {
             return this.ej2Instances.deselectImage();
+        },
+        deselectShape(): void {
+            return this.ej2Instances.deselectShape();
         },
         destroy(): void {
             return this.ej2Instances.destroy();
@@ -232,9 +239,6 @@ export let SpreadsheetComponent: DefineVueComponent<SpreadsheetModel> =  vueDefi
         getSelectAllContent(): Object {
             return this.ej2Instances.getSelectAllContent();
         },
-        getWebMcpTools(toolNames?: string[]): Object[] {
-            return this.ej2Instances.getWebMcpTools(toolNames);
-        },
         goTo(address: string): void {
             return this.ej2Instances.goTo(address);
         },
@@ -270,6 +274,9 @@ export let SpreadsheetComponent: DefineVueComponent<SpreadsheetModel> =  vueDefi
         },
         insertRow(startRow?: number | Object[], endRow?: number, sheet?: number | string): void {
             return this.ej2Instances.insertRow(startRow, endRow, sheet);
+        },
+        insertShape(shapes: Object[]): void {
+            return this.ej2Instances.insertShape(shapes);
         },
         insertSheet(startSheet?: number | Object[], endSheet?: number): void {
             return this.ej2Instances.insertSheet(startSheet, endSheet);
@@ -348,6 +355,9 @@ export let SpreadsheetComponent: DefineVueComponent<SpreadsheetModel> =  vueDefi
         },
         selectRange(address: string): void {
             return this.ej2Instances.selectRange(address);
+        },
+        selectShape(id?: string): void {
+            return this.ej2Instances.selectShape(id);
         },
         setBorder(style: Object, range?: string, type?: Object, isUndoRedo?: boolean): void {
             return this.ej2Instances.setBorder(style, range, type, isUndoRedo);
@@ -451,8 +461,10 @@ export type SpreadsheetComponent = typeof ComponentBase & {
     delete(startIndex?: number, endIndex?: number, model?: Object, sheet?: number | string): void;
     deleteChart(id?: string): void;
     deleteImage(id: string, range?: string): void;
+    deleteShape(id: string, sheet?: number | string): void;
     deselectChart(): void;
     deselectImage(): void;
+    deselectShape(): void;
     destroy(): void;
     duplicateSheet(sheetIndex?: number): void;
     enableContextMenuItems(items: string[], enable: boolean, isUniqueId?: boolean): void;
@@ -468,7 +480,6 @@ export type SpreadsheetComponent = typeof ComponentBase & {
     getDisplayText(cell: Object): string;
     getRowData(index?: number, sheetIndex?: number): Object[];
     getSelectAllContent(): Object;
-    getWebMcpTools(toolNames?: string[]): Object[];
     goTo(address: string): void;
     hideColumn(startIndex: number, endIndex: number, hide: boolean): void;
     hideFileMenuItems(items: string[], hide: boolean, isUniqueId?: boolean): void;
@@ -481,6 +492,7 @@ export type SpreadsheetComponent = typeof ComponentBase & {
     insertFormControl(formControl: Object[], sheet?: string | number): void;
     insertImage(images: Object[], range?: string): void;
     insertRow(startRow?: number | Object[], endRow?: number, sheet?: number | string): void;
+    insertShape(shapes: Object[]): void;
     insertSheet(startSheet?: number | Object[], endSheet?: number): void;
     isValidCell(cellAddress?: string): boolean;
     lockCells(range?: string, isLocked?: boolean): void;
@@ -507,6 +519,7 @@ export type SpreadsheetComponent = typeof ComponentBase & {
     selectChart(id?: string): void;
     selectImage(id?: string): void;
     selectRange(address: string): void;
+    selectShape(id?: string): void;
     setBorder(style: Object, range?: string, type?: Object, isUndoRedo?: boolean): void;
     setColWidth(width: number | string, colIndex: number, sheetIndex?: number): void;
     setColumnsWidth(width: number, ranges?: string[]): void;
@@ -552,6 +565,8 @@ export const SpreadsheetPlugin = {
         Vue.component(ConditionalFormatsPlugin.name, ConditionalFormatsDirective);
         Vue.component(FormControlPlugin.name, FormControlDirective);
         Vue.component(FormControlsPlugin.name, FormControlsDirective);
+        Vue.component(ShapePlugin.name, ShapeDirective);
+        Vue.component(ShapesPlugin.name, ShapesDirective);
         Vue.component(DefinedNamePlugin.name, DefinedNameDirective);
         Vue.component(DefinedNamesPlugin.name, DefinedNamesDirective);
 

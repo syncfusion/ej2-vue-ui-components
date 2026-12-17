@@ -4,6 +4,7 @@ export { SeriesCollectionDirective, SeriesDirective, SeriesCollectionPlugin, Ser
 export { StripLinesDirective, StripLineDirective, StripLinesPlugin, StripLinePlugin } from './striplines.directive';
 export { CategoriesDirective, CategoryDirective, CategoriesPlugin, CategoryPlugin } from './categories.directive';
 export { MultiLevelLabelsDirective, MultiLevelLabelDirective, MultiLevelLabelsPlugin, MultiLevelLabelPlugin } from './multilevellabels.directive';
+export { BreaksDirective, BreakDirective, BreaksPlugin, BreakPlugin } from './breaks.directive';
 export { AxesDirective, AxisDirective, AxesPlugin, AxisPlugin } from './axes.directive';
 export { RowsDirective, RowDirective, RowsPlugin, RowPlugin } from './rows.directive';
 export { ColumnsDirective, ColumnDirective, ColumnsPlugin, ColumnPlugin } from './columns.directive';

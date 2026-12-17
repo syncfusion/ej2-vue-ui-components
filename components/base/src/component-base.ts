@@ -115,7 +115,7 @@ export const ComponentBase: ComponentBaseType = vueDefineComponent({
     methods: {
         setModelValue(): void {
             if (!isNullOrUndefined(this.modelValue) || !isNullOrUndefined(this.$attrs.modelValue)) {
-                const key: string[] = this.models.toString().match(/checked|value/) || [];
+                const key: string[] = this.models.toString().match(/checked|value|dataModel/) || [];
                 const propKey: string = key[0];
                 if (!isNullOrUndefined(propKey)) {
                     this.ej2Instances[`${propKey}`] = !isNullOrUndefined(this.modelValue) ? this.modelValue : this.$attrs.modelValue;

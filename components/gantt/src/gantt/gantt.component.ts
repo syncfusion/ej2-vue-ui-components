@@ -12,7 +12,7 @@ import { HolidaysDirective, HolidayDirective, HolidaysPlugin, HolidayPlugin } fr
 import { EventMarkersDirective, EventMarkerDirective, EventMarkersPlugin, EventMarkerPlugin } from './eventmarkers.directive'
 
 
-export const properties: string[] = ['isLazyUpdate', 'plugins', 'addDialogFields', 'allowExcelExport', 'allowFiltering', 'allowKeyboard', 'allowParentDependency', 'allowPdfExport', 'allowReordering', 'allowResizing', 'allowRowDragAndDrop', 'allowSelection', 'allowSorting', 'allowTaskbarDragAndDrop', 'allowTaskbarOverlap', 'allowUnscheduledTasks', 'allowedDependencyTypes', 'autoCalculateDateScheduling', 'autoFocusTasks', 'autoUpdatePredecessorOffset', 'baselineColor', 'baselineTemplate', 'calendarSettings', 'collapseAllParentTasks', 'columnMenuItems', 'columns', 'connectorLineBackground', 'connectorLineWidth', 'contextMenuItems', 'dataSource', 'dateFormat', 'dayWorkingTime', 'daysPerMonth', 'daysPerWeek', 'disableHtmlEncode', 'domVirtualizationSettings', 'durationUnit', 'editDialogFields', 'editSettings', 'emptyRecordTemplate', 'enableAdaptiveUI', 'enableAutoWbsUpdate', 'enableContextMenu', 'enableCriticalPath', 'enableDomVirtualization', 'enableHover', 'enableHtmlSanitizer', 'enableImmutableMode', 'enableInfiniteTimelineScroll', 'enableMultiTaskbar', 'enablePersistence', 'enablePredecessorValidation', 'enableRtl', 'enableSerialNumber', 'enableTimelineVirtualization', 'enableUndoRedo', 'enableVirtualMaskRow', 'enableVirtualization', 'enableWBS', 'enableWebMcp', 'eventMarkers', 'filterSettings', 'frozenColumns', 'gridLines', 'height', 'hierarchyCheckboxMode', 'highlightWeekends', 'holidays', 'hoursPerDay', 'includeWeekend', 'labelSettings', 'loadChildOnDemand', 'loadingIndicator', 'locale', 'milestoneTemplate', 'parentTaskbarTemplate', 'progressLine', 'projectEndDate', 'projectStartDate', 'query', 'readOnly', 'renderBaseline', 'resourceFields', 'resourceIDMapping', 'resourceNameMapping', 'resources', 'rowHeight', 'sCurveSettings', 'searchSettings', 'segmentData', 'selectedRowIndex', 'selectionSettings', 'showColumnMenu', 'showInlineNotes', 'showOverAllocation', 'sortSettings', 'splitterSettings', 'taskFields', 'taskMode', 'taskType', 'taskbarHeight', 'taskbarTemplate', 'timelineSettings', 'timelineTemplate', 'timezone', 'toolbar', 'tooltipSettings', 'treeColumnIndex', 'undoRedoActions', 'undoRedoStepsCount', 'updateOffsetOnTaskbarEdit', 'validateManualTasksOnLinking', 'viewType', 'webMcpSettings', 'weekWorkingTime', 'width', 'workUnit', 'workWeek', 'zoomingLevels', 'actionBegin', 'actionComplete', 'actionFailure', 'beforeDataBound', 'beforeExcelExport', 'beforePdfExport', 'beforeTooltipRender', 'cellDeselected', 'cellDeselecting', 'cellEdit', 'cellSave', 'cellSelected', 'cellSelecting', 'collapsed', 'collapsing', 'columnDrag', 'columnDragStart', 'columnDrop', 'columnMenuClick', 'columnMenuOpen', 'contextMenuClick', 'contextMenuOpen', 'created', 'dataBound', 'dataSourceChanged', 'dataStateChange', 'destroyed', 'endEdit', 'excelExportComplete', 'excelHeaderQueryCellInfo', 'excelQueryCellInfo', 'expanded', 'expanding', 'headerCellInfo', 'load', 'onMouseMove', 'onTaskbarClick', 'pdfColumnHeaderQueryCellInfo', 'pdfExportComplete', 'pdfQueryCellInfo', 'pdfQueryTaskbarInfo', 'pdfQueryTimelineCellInfo', 'queryCellInfo', 'queryTaskbarInfo', 'recordDoubleClick', 'resizeStart', 'resizeStop', 'resizing', 'rowDataBound', 'rowDeselected', 'rowDeselecting', 'rowDrag', 'rowDragStart', 'rowDragStartHelper', 'rowDrop', 'rowSelected', 'rowSelecting', 'splitterResizeStart', 'splitterResized', 'splitterResizing', 'taskbarEdited', 'taskbarEditing', 'toolbarClick', 'beforeWebMcpToolExecute'];
+export const properties: string[] = ['isLazyUpdate', 'plugins', 'addDialogFields', 'aggregates', 'allowExcelExport', 'allowFiltering', 'allowIcsExport', 'allowKeyboard', 'allowParentDependency', 'allowPdfExport', 'allowReordering', 'allowResizing', 'allowRowDragAndDrop', 'allowSelection', 'allowSorting', 'allowTaskCopyPaste', 'allowTaskbarDragAndDrop', 'allowTaskbarOverlap', 'allowUnscheduledTasks', 'allowedDependencyTypes', 'autoCalculateDateScheduling', 'autoFocusTasks', 'autoUpdatePredecessorOffset', 'baselineColor', 'baselineTemplate', 'calendarSettings', 'collapseAllParentTasks', 'columnMenuItems', 'columns', 'connectorLineBackground', 'connectorLineWidth', 'contextMenuItems', 'dataSource', 'dateFormat', 'dayWorkingTime', 'daysPerMonth', 'daysPerWeek', 'disableHtmlEncode', 'domVirtualizationSettings', 'durationUnit', 'editDialogFields', 'editSettings', 'emptyRecordTemplate', 'enableAdaptiveUI', 'enableAutoWbsUpdate', 'enableContextMenu', 'enableCriticalPath', 'enableDomVirtualization', 'enableHover', 'enableHtmlSanitizer', 'enableImmutableMode', 'enableInfiniteTimelineScroll', 'enableMultiTaskbar', 'enablePersistence', 'enablePredecessorValidation', 'enableRtl', 'enableSerialNumber', 'enableTimelineVirtualization', 'enableUndoRedo', 'enableVirtualMaskRow', 'enableVirtualization', 'enableWBS', 'eventMarkers', 'filterSettings', 'frozenColumns', 'gridLines', 'height', 'hierarchyCheckboxMode', 'highlightProjectNonWorkingTime', 'highlightTaskNonWorkingTime', 'highlightWeekends', 'holidays', 'hoursPerDay', 'includeWeekend', 'labelSettings', 'loadChildOnDemand', 'loadingIndicator', 'locale', 'milestoneTemplate', 'parentTaskbarTemplate', 'progressLine', 'projectEndDate', 'projectStartDate', 'query', 'readOnly', 'renderBaseline', 'resourceFields', 'resourceIDMapping', 'resourceNameMapping', 'resources', 'rowHeight', 'sCurveSettings', 'searchSettings', 'segmentData', 'selectedRowIndex', 'selectionSettings', 'showColumnMenu', 'showInlineNotes', 'showOverAllocation', 'showRollups', 'sortSettings', 'splitterSettings', 'taskFields', 'taskMode', 'taskType', 'taskbarHeight', 'taskbarTemplate', 'timelineSettings', 'timelineTemplate', 'timezone', 'toolbar', 'tooltipSettings', 'treeColumnIndex', 'undoRedoActions', 'undoRedoStepsCount', 'updateOffsetOnTaskbarEdit', 'validateManualTasksOnLinking', 'viewType', 'weekWorkingTime', 'width', 'workUnit', 'workWeek', 'zoomingLevels', 'actionBegin', 'actionComplete', 'actionFailure', 'beforeDataBound', 'beforeExcelExport', 'beforeIcsExport', 'beforePdfExport', 'beforeTooltipRender', 'cellDeselected', 'cellDeselecting', 'cellEdit', 'cellSave', 'cellSelected', 'cellSelecting', 'collapsed', 'collapsing', 'columnDrag', 'columnDragStart', 'columnDrop', 'columnMenuClick', 'columnMenuOpen', 'contextMenuClick', 'contextMenuOpen', 'created', 'dataBound', 'dataSourceChanged', 'dataStateChange', 'destroyed', 'endEdit', 'excelExportComplete', 'excelHeaderQueryCellInfo', 'excelQueryCellInfo', 'expanded', 'expanding', 'headerCellInfo', 'icsExportComplete', 'load', 'onMouseMove', 'onTaskbarClick', 'pdfColumnHeaderQueryCellInfo', 'pdfExportComplete', 'pdfQueryCellInfo', 'pdfQueryTaskbarInfo', 'pdfQueryTimelineCellInfo', 'queryCellInfo', 'queryTaskbarInfo', 'recordDoubleClick', 'resizeStart', 'resizeStop', 'resizing', 'rowDataBound', 'rowDeselected', 'rowDeselecting', 'rowDrag', 'rowDragStart', 'rowDragStartHelper', 'rowDrop', 'rowSelected', 'rowSelecting', 'splitterResizeStart', 'splitterResized', 'splitterResizing', 'taskbarEdited', 'taskbarEditing', 'toolbarClick'];
 export const modelProps: string[] = ['dataSource'];
 
 export const testProp: any = getProps({props: properties});
@@ -102,7 +102,7 @@ export let GanttComponent: DefineVueComponent<GanttModel> =  vueDefineComponent(
         trigger(eventName: string, eventProp: {[key:string]:Object}, successHandler?: Function): void {
             if(!isExecute) { this.models = !this.models ? this.ej2Instances.referModels : this.models }
             if ((eventName === 'change' || eventName === 'input') && this.models && (this.models.length !== 0)) {
-                let key: string[] = this.models.toString().match(/checked|value/) || [];
+                let key: string[] = this.models.toString().match(/checked|value|dataModel/) || [];
                 let propKey: string = key[0];
                 if (eventProp && key && !isUndefined(eventProp[propKey])) {
                     if (!isExecute) {
@@ -151,6 +151,9 @@ export let GanttComponent: DefineVueComponent<GanttModel> =  vueDefineComponent(
         },
         changeTaskMode(data: Object): void {
             return this.ej2Instances.changeTaskMode(data);
+        },
+        clearBaseline(field: string): void {
+            return this.ej2Instances.clearBaseline(field);
         },
         clearFiltering(fields?: string[]): void {
             return this.ej2Instances.clearFiltering(fields);
@@ -203,11 +206,17 @@ export let GanttComponent: DefineVueComponent<GanttModel> =  vueDefineComponent(
         filterByColumn(fieldName: string, filterOperator: string, filterValue: string | number | Object | boolean | number[] | string[] | Object[] | boolean[], predicate?: string, matchCase?: boolean, ignoreAccent?: boolean): void {
             return this.ej2Instances.filterByColumn(fieldName, filterOperator, filterValue, predicate, matchCase, ignoreAccent);
         },
+        findColumnByField(columns: Object[], field: string): Object {
+            return this.ej2Instances.findColumnByField(columns, field);
+        },
         fitToProject(): void {
             return this.ej2Instances.fitToProject();
         },
         generateWBSCodes(flatDataCollection: Object[]): void {
             return this.ej2Instances.generateWBSCodes(flatDataCollection);
+        },
+        getBaseline(taskId: string | number): Object[] {
+            return this.ej2Instances.getBaseline(taskId);
         },
         getCriticalTasks(): Object[] {
             return this.ej2Instances.getCriticalTasks();
@@ -268,6 +277,9 @@ export let GanttComponent: DefineVueComponent<GanttModel> =  vueDefineComponent(
         },
         hideSpinner(): void {
             return this.ej2Instances.hideSpinner();
+        },
+        icsExport(icsExportProperties?: Object): void {
+            return this.ej2Instances.icsExport(icsExportProperties);
         },
         indent(): void {
             return this.ej2Instances.indent();
@@ -338,11 +350,17 @@ export let GanttComponent: DefineVueComponent<GanttModel> =  vueDefineComponent(
         selectRows(records: number[]): void {
             return this.ej2Instances.selectRows(records);
         },
+        setBaseline(baselineIndex: number): void {
+            return this.ej2Instances.setBaseline(baselineIndex);
+        },
         setScrollTop(scrollTop: number): void {
             return this.ej2Instances.setScrollTop(scrollTop);
         },
         setSplitterPosition(value: string | number, type: string): void {
             return this.ej2Instances.setSplitterPosition(value, type);
+        },
+        showBaseline(field: string, enabled: boolean): void {
+            return this.ej2Instances.showBaseline(field, enabled);
         },
         showColumn(keys: string | string[], showBy?: string): void {
             return this.ej2Instances.showColumn(keys, showBy);
@@ -371,6 +389,9 @@ export let GanttComponent: DefineVueComponent<GanttModel> =  vueDefineComponent(
         updateDataSource(dataSource: Object[], args: object): void {
             return this.ej2Instances.updateDataSource(dataSource, args);
         },
+        updateInActiveTaskStateByID(data: Object): void {
+            return this.ej2Instances.updateInActiveTaskStateByID(data);
+        },
         updatePredecessor(id: number | string, predecessorString: string): void {
             return this.ej2Instances.updatePredecessor(id, predecessorString);
         },
@@ -382,6 +403,9 @@ export let GanttComponent: DefineVueComponent<GanttModel> =  vueDefineComponent(
         },
         updateRecordByIndex(index: number, data: Object): void {
             return this.ej2Instances.updateRecordByIndex(index, data);
+        },
+        updateRollup(rollupTasks: undefined[]): void {
+            return this.ej2Instances.updateRollup(rollupTasks);
         },
         updateTaskId(currentId: number | string, newId: number | string): void {
             return this.ej2Instances.updateTaskId(currentId, newId);
@@ -419,6 +443,7 @@ export type GanttComponent = typeof ComponentBase & {
     autoFitColumns(fieldNames?: string | string[]): void;
     cancelEdit(): void;
     changeTaskMode(data: Object): void;
+    clearBaseline(field: string): void;
     clearFiltering(fields?: string[]): void;
     clearRedoCollection(): void;
     clearSelection(): void;
@@ -436,8 +461,10 @@ export type GanttComponent = typeof ComponentBase & {
     expandByID(id: number | string): void;
     expandByIndex(index: number[] | number): void;
     filterByColumn(fieldName: string, filterOperator: string, filterValue: string | number | Object | boolean | number[] | string[] | Object[] | boolean[], predicate?: string, matchCase?: boolean, ignoreAccent?: boolean): void;
+    findColumnByField(columns: Object[], field: string): Object;
     fitToProject(): void;
     generateWBSCodes(flatDataCollection: Object[]): void;
+    getBaseline(taskId: string | number): Object[];
     getCriticalTasks(): Object[];
     getCurrentViewData(): Object[];
     getDurationString(duration: number, durationUnit: string): string;
@@ -458,6 +485,7 @@ export type GanttComponent = typeof ComponentBase & {
     hideColumn(keys: string | string[], hideBy?: string): void;
     hideMaskRow(): void;
     hideSpinner(): void;
+    icsExport(icsExportProperties?: Object): void;
     indent(): void;
     keyActionHandler(e: Object): void;
     mergeTask(taskId: number | string, segmentIndexes: undefined[]): void;
@@ -481,8 +509,10 @@ export type GanttComponent = typeof ComponentBase & {
     selectCells(rowCellIndexes: Object[]): void;
     selectRow(index: number, isToggle?: boolean): void;
     selectRows(records: number[]): void;
+    setBaseline(baselineIndex: number): void;
     setScrollTop(scrollTop: number): void;
     setSplitterPosition(value: string | number, type: string): void;
+    showBaseline(field: string, enabled: boolean): void;
     showColumn(keys: string | string[], showBy?: string): void;
     showCriticalPath(isCritical: boolean): void;
     showMaskRow(): void;
@@ -492,10 +522,12 @@ export type GanttComponent = typeof ComponentBase & {
     undo(): void;
     updateChartScrollOffset(left: number, top: number): void;
     updateDataSource(dataSource: Object[], args: object): void;
+    updateInActiveTaskStateByID(data: Object): void;
     updatePredecessor(id: number | string, predecessorString: string): void;
     updateProjectDates(startDate: Object, endDate: Object, isTimelineRoundOff: boolean, isFrom?: string): void;
     updateRecordByID(data: Object): void;
     updateRecordByIndex(index: number, data: Object): void;
+    updateRollup(rollupTasks: undefined[]): void;
     updateTaskId(currentId: number | string, newId: number | string): void;
     updateTimelineDates(startDate: Object, endDate: Object, isTimelineRoundOff: boolean, isFrom?: string): void;
     zoomIn(): void;

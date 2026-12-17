@@ -5,7 +5,7 @@ import { isUndefined } from '@syncfusion/ej2-base';
 import { RichTextEditorUI, RichTextEditorUIModel } from '@syncfusion/ej2-richtexteditor-ui';
 
 
-export const properties: string[] = ['isLazyUpdate', 'plugins', 'backgroundColor', 'cssClass', 'enable', 'enablePersistence', 'enableRtl', 'fontColor', 'fontFamily', 'fontSize', 'format', 'height', 'htmlAttributes', 'imageSettings', 'interactionSettings', 'keyBindings', 'linkSettings', 'listSettings', 'locale', 'placeholder', 'quickToolbarSettings', 'readonly', 'saveInterval', 'slashCommandSettings', 'tableSettings', 'toolbarSettings', 'undoRedoSteps', 'undoRedoTimer', 'value', 'valueFormat', 'width', 'actionBegin', 'actionComplete', 'beforeDialogClose', 'beforeDialogOpen', 'beforeFileDrop', 'beforeFileUpload', 'blur', 'change', 'created', 'destroyed', 'fileRemoving', 'fileSelected', 'fileUploadFailed', 'fileUploadSuccess', 'fileUploading', 'focus'];
+export const properties: string[] = ['isLazyUpdate', 'plugins', 'aiAssistSettings', 'allowedCssProperties', 'audioSettings', 'backgroundColor', 'clearFormatSettings', 'codeBlockSettings', 'collaborationSettings', 'commentSettings', 'counterSettings', 'cssClass', 'dialogSettings', 'emojiSettings', 'enableFormSupport', 'enablePersistence', 'enableRtl', 'enabled', 'extensions', 'fontColor', 'fontFamily', 'fontSize', 'format', 'formatPainterSettings', 'fullScreenMode', 'height', 'htmlAttributes', 'imageSettings', 'importExportSettings', 'interactionSettings', 'keyBindings', 'lineHeight', 'linkSettings', 'listSettings', 'locale', 'mentionSettings', 'pasteCleanupSettings', 'placeholder', 'quickToolbarSettings', 'readOnly', 'resizeSettings', 'saveInterval', 'sidebarSettings', 'slashCommandSettings', 'tableSettings', 'toolbarSettings', 'trackChangesSettings', 'undoRedoSteps', 'undoRedoTimer', 'value', 'valueFormat', 'versionHistorySettings', 'videoSettings', 'width', 'afterPasteCleanup', 'aiResponseError', 'beforeAIPromptSend', 'beforeCommandExecute', 'beforeDialogClose', 'beforeDialogOpen', 'beforeFileDrop', 'beforeFileUpload', 'beforeKeyAction', 'beforePasteCleanup', 'beforeSidebarClose', 'beforeSidebarOpen', 'blur', 'change', 'commandExecuted', 'created', 'destroyed', 'documentExporting', 'fileRemoving', 'fileSelected', 'fileUploadFailed', 'fileUploadSuccess', 'fileUploading', 'focus', 'formatPainted', 'formatPainterStateChange', 'resizeStart', 'resizeStop', 'resizing', 'selectionChanged', 'wordImporting'];
 export const modelProps: string[] = ['value'];
 
 export const testProp: any = getProps({props: properties});
@@ -33,7 +33,7 @@ export let RichTextEditorUIComponent: DefineVueComponent<RichTextEditorUIModel> 
             propKeys: properties as string[],
             models: modelProps as string[],
             hasChildDirective: false as boolean,
-            hasInjectedModules: true as boolean,
+            hasInjectedModules: false as boolean,
             tagMapper: {} as { [key: string]: Object },
             tagNameMapper: {} as Object,
             isVue3: !isExecute as boolean,
@@ -95,7 +95,7 @@ export let RichTextEditorUIComponent: DefineVueComponent<RichTextEditorUIModel> 
         trigger(eventName: string, eventProp: {[key:string]:Object}, successHandler?: Function): void {
             if(!isExecute) { this.models = !this.models ? this.ej2Instances.referModels : this.models }
             if ((eventName === 'change' || eventName === 'input') && this.models && (this.models.length !== 0)) {
-                let key: string[] = this.models.toString().match(/checked|value/) || [];
+                let key: string[] = this.models.toString().match(/checked|value|dataModel/) || [];
                 let propKey: string = key[0];
                 if (eventProp && key && !isUndefined(eventProp[propKey])) {
                     if (!isExecute) {
@@ -145,6 +145,9 @@ export let RichTextEditorUIComponent: DefineVueComponent<RichTextEditorUIModel> 
         endInternalFocusTransition(): void {
             return this.ej2Instances.endInternalFocusTransition();
         },
+        executeAIPrompt(prompt: string, context?: Object): void {
+            return this.ej2Instances.executeAIPrompt(prompt, context);
+        },
         focusIn(): void {
             return this.ej2Instances.focusIn();
         },
@@ -157,8 +160,14 @@ export let RichTextEditorUIComponent: DefineVueComponent<RichTextEditorUIModel> 
         getHtml(): string {
             return this.ej2Instances.getHtml();
         },
+        getMarkdown(): string {
+            return this.ej2Instances.getMarkdown();
+        },
         getText(): string {
             return this.ej2Instances.getText();
+        },
+        reset(): void {
+            return this.ej2Instances.reset();
         },
         save(): void {
             return this.ej2Instances.save();
@@ -193,18 +202,21 @@ export type RichTextEditorUIComponent = typeof ComponentBase & {
     commands(): Object;
     destroy(): void;
     endInternalFocusTransition(): void;
+    executeAIPrompt(prompt: string, context?: Object): void;
     focusIn(): void;
     focusOut(): void;
     getDocument(): Object | null;
     getHtml(): string;
+    getMarkdown(): string;
     getText(): string;
+    reset(): void;
     save(): void;
     selectRange(range: Object): void;
     updateToolbarItems(updates: Object[]): void
 };
 
 export const RichTextEditorUIPlugin = {
-    name: 'ejs-richtexteditorui',
+    name: 'ejs-richtexteditor-ui',
     install(Vue: any) {
         Vue.component(RichTextEditorUIPlugin.name, RichTextEditorUIComponent);
 

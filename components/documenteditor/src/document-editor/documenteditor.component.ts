@@ -4,7 +4,7 @@ import { isNullOrUndefined, getValue } from '@syncfusion/ej2-base';
 import { DocumentEditor, DocumentEditorModel } from '@syncfusion/ej2-documenteditor';
 
 
-export const properties: string[] = ['isLazyUpdate', 'plugins', 'acceptTab', 'autoResizeOnVisibilityChange', 'currentUser', 'defaultPasteOption', 'documentEditorSettings', 'documentName', 'documentSettings', 'enableAutoFocus', 'enableBookmarkDialog', 'enableBordersAndShadingDialog', 'enableCollaborativeEditing', 'enableColumnsDialog', 'enableComment', 'enableContextMenu', 'enableCursorOnReadOnly', 'enableEditor', 'enableEditorHistory', 'enableFontDialog', 'enableFootnoteAndEndnoteDialog', 'enableFormField', 'enableHyperlinkDialog', 'enableImageResizer', 'enableLayout', 'enableListDialog', 'enableLocalPaste', 'enableLockAndEdit', 'enableOptionsPane', 'enablePageSetupDialog', 'enableParagraphDialog', 'enablePersistence', 'enablePrint', 'enableRtl', 'enableSearch', 'enableSelection', 'enableSfdtExport', 'enableSpellCheck', 'enableStyleDialog', 'enableTableDialog', 'enableTableOfContentsDialog', 'enableTableOptionsDialog', 'enableTablePropertiesDialog', 'enableTextExport', 'enableTrackChanges', 'enableWebMcp', 'enableWordExport', 'headers', 'height', 'isReadOnly', 'layoutType', 'locale', 'pageGap', 'pageOutline', 'serverActionSettings', 'serviceUrl', 'showComments', 'showRevisions', 'useCtrlClickToFollowHyperlink', 'userColor', 'webMcpSettings', 'width', 'zIndex', 'zoomFactor', 'actionComplete', 'afterFormFieldFill', 'beforeAcceptRejectChanges', 'beforeCommentAction', 'beforeFileOpen', 'beforeFormFieldFill', 'beforePaneSwitch', 'beforePaste', 'beforeWebMcpToolExecute', 'commentBegin', 'commentDelete', 'commentEnd', 'contentChange', 'contentControl', 'created', 'customContextMenuBeforeOpen', 'customContextMenuSelect', 'destroyed', 'documentChange', 'keyDown', 'requestNavigate', 'searchResultsChange', 'selectionChange', 'serviceFailure', 'trackChange', 'unsupportedBorderStyleClick', 'viewChange', 'zoomFactorChange', 'beforeXmlHttpRequestSend', 'documentLoadFailed'];
+export const properties: string[] = ['isLazyUpdate', 'plugins', 'acceptTab', 'autoResizeOnVisibilityChange', 'currentUser', 'defaultPasteOption', 'documentEditorSettings', 'documentName', 'documentSettings', 'enableAutoFocus', 'enableBookmarkDialog', 'enableBordersAndShadingDialog', 'enableCollaborativeEditing', 'enableColumnsDialog', 'enableComment', 'enableContextMenu', 'enableCursorOnReadOnly', 'enableEditor', 'enableEditorHistory', 'enableFontDialog', 'enableFootnoteAndEndnoteDialog', 'enableFormField', 'enableHyperlinkDialog', 'enableImageResizer', 'enableLayout', 'enableListDialog', 'enableLocalPaste', 'enableLockAndEdit', 'enableOptionsPane', 'enablePageSetupDialog', 'enableParagraphDialog', 'enablePersistence', 'enablePrint', 'enableRtl', 'enableSearch', 'enableSelection', 'enableSfdtExport', 'enableSpellCheck', 'enableStyleDialog', 'enableTableDialog', 'enableTableOfContentsDialog', 'enableTableOptionsDialog', 'enableTablePropertiesDialog', 'enableTextExport', 'enableTrackChanges', 'enableWordExport', 'headers', 'height', 'isReadOnly', 'layoutType', 'locale', 'pageGap', 'pageOutline', 'serverActionSettings', 'serviceUrl', 'showComments', 'showRevisions', 'useCtrlClickToFollowHyperlink', 'userColor', 'width', 'zIndex', 'zoomFactor', 'actionComplete', 'afterFormFieldFill', 'beforeAcceptRejectChanges', 'beforeCommentAction', 'beforeFileOpen', 'beforeFormFieldFill', 'beforePaneSwitch', 'beforePaste', 'commentBegin', 'commentDelete', 'commentEnd', 'contentChange', 'contentControl', 'created', 'customContextMenuBeforeOpen', 'customContextMenuSelect', 'destroyed', 'documentChange', 'keyDown', 'requestNavigate', 'searchResultsChange', 'selectionChange', 'serviceFailure', 'trackChange', 'unsupportedBorderStyleClick', 'viewChange', 'zoomFactorChange', 'beforeXmlHttpRequestSend', 'documentLoadFailed'];
 export const modelProps: string[] = [];
 
 export const testProp: any = getProps({props: properties});
@@ -101,6 +101,15 @@ export let DocumentEditorComponent: DefineVueComponent<DocumentEditorModel> =  v
         exportAsImage(pageNumber: number, format: Object): Object {
             return this.ej2Instances.exportAsImage(pageNumber, format);
         },
+        exportAsPdf(fileName: string): void {
+            return this.ej2Instances.exportAsPdf(fileName);
+        },
+        exportAsPdfBlob(): Object {
+            return this.ej2Instances.exportAsPdfBlob();
+        },
+        exportAsPdfDocument(): void {
+            return this.ej2Instances.exportAsPdfDocument();
+        },
         exportContentControlData(isExportRichTextData?: boolean): Object[] {
             return this.ej2Instances.exportContentControlData(isExportRichTextData);
         },
@@ -145,9 +154,6 @@ export let DocumentEditorComponent: DefineVueComponent<DocumentEditorModel> =  v
         },
         getStyles(styleType?: Object): Object[] {
             return this.ej2Instances.getStyles(styleType);
-        },
-        getWebMcpTools(toolNames?: string[]): Object[] {
-            return this.ej2Instances.getWebMcpTools(toolNames);
         },
         importContentControlData(contentControlInfo: Object[]): Object[] {
             return this.ej2Instances.importContentControlData(contentControlInfo);
@@ -249,6 +255,9 @@ export type DocumentEditorComponent = typeof ComponentBase & {
     destroy(): void;
     enableAllModules(): void;
     exportAsImage(pageNumber: number, format: Object): Object;
+    exportAsPdf(fileName: string): void;
+    exportAsPdfBlob(): Object;
+    exportAsPdfDocument(): void;
     exportContentControlData(isExportRichTextData?: boolean): Object[];
     exportFormData(): Object[];
     fitPage(pageFitType?: Object): void;
@@ -264,7 +273,6 @@ export type DocumentEditorComponent = typeof ComponentBase & {
     getFormFieldNames(): string[];
     getStyleNames(styleType?: Object): string[];
     getStyles(styleType?: Object): Object[];
-    getWebMcpTools(toolNames?: string[]): Object[];
     importContentControlData(contentControlInfo: Object[]): Object[];
     importFormData(formData: Object[]): void;
     open(inputData: string): void;

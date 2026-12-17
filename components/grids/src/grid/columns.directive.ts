@@ -34,7 +34,7 @@ export const ColumnsPlugin = {
 /**
  * `e-column` directive represent a column of the VueJS Grid. 
  * It must be contained in a Grid component(`ejs-grid`). 
- * ```vue
+ * ```
  * <ejs-grid :dataSource='data' allowPaging='true' allowSorting='true'> 
  *   <e-columns>
  *    <e-column field='ID' width='100'/>

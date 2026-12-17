@@ -5,6 +5,7 @@ export { SeriesCollectionDirective, SeriesDirective, SeriesCollectionPlugin, Ser
 export { StripLinesDirective, StripLineDirective, StripLinesPlugin, StripLinePlugin } from './chart/striplines.directive';
 export { CategoriesDirective, CategoryDirective, CategoriesPlugin, CategoryPlugin } from './chart/categories.directive';
 export { MultiLevelLabelsDirective, MultiLevelLabelDirective, MultiLevelLabelsPlugin, MultiLevelLabelPlugin } from './chart/multilevellabels.directive';
+export { BreaksDirective, BreakDirective, BreaksPlugin, BreakPlugin } from './chart/breaks.directive';
 export { AxesDirective, AxisDirective, AxesPlugin, AxisPlugin } from './chart/axes.directive';
 export { RowsDirective, RowDirective, RowsPlugin, RowPlugin } from './chart/rows.directive';
 export { ColumnsDirective, ColumnDirective, ColumnsPlugin, ColumnPlugin } from './chart/columns.directive';

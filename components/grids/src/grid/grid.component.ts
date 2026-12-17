@@ -9,7 +9,7 @@ import { AggregateColumnsDirective, AggregateColumnDirective, AggregateColumnsPl
 import { AggregatesDirective, AggregateDirective, AggregatesPlugin, AggregatePlugin } from './aggregates.directive'
 
 
-export const properties: string[] = ['isLazyUpdate', 'plugins', 'adaptiveUIMode', 'advancedFilterSettings', 'aggregates', 'allowAdvancedFiltering', 'allowExcelExport', 'allowFiltering', 'allowGrouping', 'allowKeyboard', 'allowMultiSorting', 'allowPaging', 'allowPdfExport', 'allowReordering', 'allowResizing', 'allowRowDragAndDrop', 'allowSelection', 'allowSorting', 'allowTextSelection', 'allowTextWrap', 'autoFit', 'cacheLimit', 'childGrid', 'clipMode', 'columnChooserSettings', 'columnMenuItems', 'columnQueryMode', 'columns', 'contextMenuItems', 'cssClass', 'currencyCode', 'currentAction', 'currentViewData', 'dataSource', 'detailTemplate', 'detailTemplateHeight', 'domVirtualizationSettings', 'editSettings', 'ej2StatePersistenceVersion', 'emptyRecordMode', 'emptyRecordTemplate', 'enableAdaptiveUI', 'enableAltRow', 'enableAutoFill', 'enableCache', 'enableColumnSpan', 'enableColumnVirtualization', 'enableDomVirtualization', 'enableHeaderFocus', 'enableHighlightOnDataChange', 'enableHover', 'enableHtmlSanitizer', 'enableImmutableMode', 'enableInfiniteScrolling', 'enablePersistence', 'enableRowSpan', 'enableRtl', 'enableStatusBar', 'enableStickyHeader', 'enableToolPanel', 'enableVirtualMaskRow', 'enableVirtualization', 'enableWebMcp', 'exportGrids', 'filterSettings', 'findSettings', 'footerRowHeight', 'formulaSettings', 'frozenColumns', 'frozenRows', 'gridLines', 'groupSettings', 'headerRowHeight', 'height', 'hierarchyPrintMode', 'highlightSettings', 'infiniteScrollSettings', 'isRowNonDeselectable', 'isRowPinned', 'isRowSelectable', 'loadingIndicator', 'locale', 'pageSettings', 'pagerTemplate', 'parentDetails', 'printMode', 'query', 'queryString', 'resizeSettings', 'rowDropSettings', 'rowHeight', 'rowRenderingMode', 'rowTemplate', 'searchSettings', 'selectedRowIndex', 'selectionSettings', 'setRowHeight', 'showColumnChooser', 'showColumnMenu', 'showHider', 'sortSettings', 'statusBarSettings', 'textWrapSettings', 'toolPanelSettings', 'toolbar', 'toolbarTemplate', 'webMcpSettings', 'width', 'actionBegin', 'actionComplete', 'actionFailure', 'advancedFilterBegin', 'advancedFilterClose', 'advancedFilterComplete', 'advancedFilterOpen', 'batchAdd', 'batchCancel', 'batchDelete', 'beforeAutoFill', 'beforeBatchAdd', 'beforeBatchDelete', 'beforeBatchSave', 'beforeCopy', 'beforeCustomFilterOpen', 'beforeDataBound', 'beforeDetailTemplateDetach', 'beforeExcelExport', 'beforeOpenAdaptiveDialog', 'beforeOpenColumnChooser', 'beforePaste', 'beforePdfExport', 'beforePrint', 'beforeWebMcpToolExecute', 'beginEdit', 'cellDeselected', 'cellDeselecting', 'cellEdit', 'cellFocus', 'cellSave', 'cellSaved', 'cellSelected', 'cellSelecting', 'checkBoxChange', 'columnDataStateChange', 'columnDeselected', 'columnDeselecting', 'columnDrag', 'columnDragStart', 'columnDrop', 'columnMenuClick', 'columnMenuClose', 'columnMenuOpen', 'columnSelected', 'columnSelecting', 'commandClick', 'contextMenuClick', 'contextMenuClose', 'contextMenuOpen', 'created', 'dataBound', 'dataSourceChanged', 'dataStateChange', 'destroyed', 'detailCollapse', 'detailCollapsed', 'detailDataBound', 'detailExpand', 'detailExpanded', 'excelAggregateQueryCellInfo', 'excelExportComplete', 'excelHeaderQueryCellInfo', 'excelQueryCellInfo', 'exportDetailDataBound', 'exportDetailTemplate', 'exportGroupCaption', 'findChange', 'findNavigate', 'headerCellInfo', 'keyPressed', 'lazyLoadGroupCollapse', 'lazyLoadGroupExpand', 'load', 'pdfAggregateQueryCellInfo', 'pdfExportComplete', 'pdfHeaderQueryCellInfo', 'pdfQueryCellInfo', 'printComplete', 'queryCellInfo', 'recordClick', 'recordDoubleClick', 'resizeStart', 'resizeStop', 'resizing', 'rowDataBound', 'rowDeselected', 'rowDeselecting', 'rowDrag', 'rowDragStart', 'rowDragStartHelper', 'rowDrop', 'rowSelected', 'rowSelecting', 'toolPanelClose', 'toolPanelClosed', 'toolPanelColumnDrop', 'toolPanelColumnDropped', 'toolPanelCreated', 'toolPanelOpen', 'toolPanelOpened', 'toolbarClick'];
+export const properties: string[] = ['isLazyUpdate', 'plugins', 'adaptiveUIMode', 'advancedFilterSettings', 'aggregates', 'allowAdvancedFiltering', 'allowExcelExport', 'allowFiltering', 'allowGrouping', 'allowKeyboard', 'allowMultiSorting', 'allowPaging', 'allowPdfExport', 'allowQueryFilter', 'allowReordering', 'allowResizing', 'allowRowDragAndDrop', 'allowSelection', 'allowSorting', 'allowTextSelection', 'allowTextWrap', 'autoFit', 'cacheLimit', 'childGrid', 'clipMode', 'columnChooserSettings', 'columnMenuItems', 'columnQueryMode', 'columns', 'contextMenuItems', 'cssClass', 'currencyCode', 'currentAction', 'currentViewData', 'dataSource', 'detailTemplate', 'detailTemplateHeight', 'domVirtualizationSettings', 'editSettings', 'ej2StatePersistenceVersion', 'emptyRecordMode', 'emptyRecordTemplate', 'enableAdaptiveUI', 'enableAltRow', 'enableAutoFill', 'enableCache', 'enableColumnSpan', 'enableColumnVirtualization', 'enableDomVirtualization', 'enableHeaderFocus', 'enableHighlightOnDataChange', 'enableHover', 'enableHtmlSanitizer', 'enableImmutableMode', 'enableInfiniteScrolling', 'enablePersistence', 'enableRowSpan', 'enableRtl', 'enableStatusBar', 'enableStickyHeader', 'enableToolPanel', 'enableVirtualMaskRow', 'enableVirtualization', 'exportGrids', 'filterSettings', 'findSettings', 'footerRowHeight', 'formulaSettings', 'frozenColumns', 'frozenRows', 'gridLines', 'groupSettings', 'headerRowHeight', 'height', 'hierarchyPrintMode', 'highlightSettings', 'infiniteScrollSettings', 'isRowNonDeselectable', 'isRowPinned', 'isRowSelectable', 'loadingIndicator', 'locale', 'pageSettings', 'pagerTemplate', 'parentDetails', 'printMode', 'query', 'queryString', 'resizeSettings', 'rowDropSettings', 'rowHeight', 'rowRenderingMode', 'rowTemplate', 'searchSettings', 'selectedRowIndex', 'selectionSettings', 'setRowHeight', 'showColumnChooser', 'showColumnMenu', 'showHider', 'sortSettings', 'statusBarSettings', 'textWrapSettings', 'toolPanelSettings', 'toolbar', 'toolbarTemplate', 'width', 'actionBegin', 'actionComplete', 'actionFailure', 'advancedFilterBegin', 'advancedFilterClose', 'advancedFilterComplete', 'advancedFilterOpen', 'batchAdd', 'batchCancel', 'batchDelete', 'beforeAutoFill', 'beforeBatchAdd', 'beforeBatchDelete', 'beforeBatchSave', 'beforeCopy', 'beforeCustomFilterOpen', 'beforeDataBound', 'beforeDetailTemplateDetach', 'beforeExcelExport', 'beforeOpenAdaptiveDialog', 'beforeOpenColumnChooser', 'beforePaste', 'beforePdfExport', 'beforePrint', 'beginEdit', 'cellDeselected', 'cellDeselecting', 'cellEdit', 'cellFocus', 'cellSave', 'cellSaved', 'cellSelected', 'cellSelecting', 'checkBoxChange', 'columnDataStateChange', 'columnDeselected', 'columnDeselecting', 'columnDrag', 'columnDragStart', 'columnDrop', 'columnMenuClick', 'columnMenuClose', 'columnMenuOpen', 'columnSelected', 'columnSelecting', 'commandClick', 'contextMenuClick', 'contextMenuClose', 'contextMenuOpen', 'created', 'dataBound', 'dataSourceChanged', 'dataStateChange', 'destroyed', 'detailCollapse', 'detailCollapsed', 'detailDataBound', 'detailExpand', 'detailExpanded', 'excelAggregateQueryCellInfo', 'excelExportComplete', 'excelHeaderQueryCellInfo', 'excelQueryCellInfo', 'exportDetailDataBound', 'exportDetailTemplate', 'exportGroupCaption', 'findChange', 'findNavigate', 'headerCellInfo', 'keyPressed', 'lazyLoadGroupCollapse', 'lazyLoadGroupExpand', 'load', 'pdfAggregateQueryCellInfo', 'pdfExportComplete', 'pdfHeaderQueryCellInfo', 'pdfQueryCellInfo', 'printComplete', 'queryCellInfo', 'recordClick', 'recordDoubleClick', 'resizeStart', 'resizeStop', 'resizing', 'rowDataBound', 'rowDeselected', 'rowDeselecting', 'rowDrag', 'rowDragStart', 'rowDragStartHelper', 'rowDrop', 'rowSelected', 'rowSelecting', 'toolPanelClose', 'toolPanelClosed', 'toolPanelColumnDrop', 'toolPanelColumnDropped', 'toolPanelCreated', 'toolPanelOpen', 'toolPanelOpened', 'toolbarClick'];
 export const modelProps: string[] = ['dataSource'];
 
 export const testProp: any = getProps({props: properties});
@@ -19,7 +19,7 @@ for (let props of modelProps) { emitProbs.push('update:'+props) }
 
 /**
  * `ejs-grid` represents the VueJS Grid Component.
- * ```vue
+ * ```
  * <ejs-grid :dataSource='data' allowPaging='true' allowSorting='true'></ejs-grid>
  * ```
  */
@@ -99,7 +99,7 @@ export let GridComponent: DefineVueComponent<GridModel> =  vueDefineComponent({
         trigger(eventName: string, eventProp: {[key:string]:Object}, successHandler?: Function): void {
             if(!isExecute) { this.models = !this.models ? this.ej2Instances.referModels : this.models }
             if ((eventName === 'change' || eventName === 'input') && this.models && (this.models.length !== 0)) {
-                let key: string[] = this.models.toString().match(/checked|value/) || [];
+                let key: string[] = this.models.toString().match(/checked|value|dataModel/) || [];
                 let propKey: string = key[0];
                 if (eventProp && key && !isUndefined(eventProp[propKey])) {
                     if (!isExecute) {
@@ -149,6 +149,9 @@ export let GridComponent: DefineVueComponent<GridModel> =  vueDefineComponent({
         applyAdvancedFilter(rule?: Object): void {
             return this.ej2Instances.applyAdvancedFilter(rule);
         },
+        applyQueryFilter(query?: string): boolean {
+            return this.ej2Instances.applyQueryFilter(query);
+        },
         autoFitColumns(fieldNames?: string | string[], startRowIndex?: number, endRowIndex?: number): void {
             return this.ej2Instances.autoFitColumns(fieldNames, startRowIndex, endRowIndex);
         },
@@ -164,14 +167,14 @@ export let GridComponent: DefineVueComponent<GridModel> =  vueDefineComponent({
         changeDataSource(dataSource?: Object | Object | Object, columns?: Object[] | string[] | Object[], properties?: Object): void {
             return this.ej2Instances.changeDataSource(dataSource, columns, properties);
         },
-        clearActiveMatch(): void {
-            return this.ej2Instances.clearActiveMatch();
-        },
         clearAdvancedFilter(): void {
             return this.ej2Instances.clearAdvancedFilter();
         },
         clearCellSelection(): void {
             return this.ej2Instances.clearCellSelection();
+        },
+        clearCurrentMatch(): void {
+            return this.ej2Instances.clearCurrentMatch();
         },
         clearFiltering(fields?: string[]): void {
             return this.ej2Instances.clearFiltering(fields);
@@ -287,9 +290,6 @@ export let GridComponent: DefineVueComponent<GridModel> =  vueDefineComponent({
         freezeRefresh(): void {
             return this.ej2Instances.freezeRefresh();
         },
-        getActiveMatch(): Object {
-            return this.ej2Instances.getActiveMatch();
-        },
         getAdvancedFilter(): Object | null {
             return this.ej2Instances.getAdvancedFilter();
         },
@@ -334,6 +334,9 @@ export let GridComponent: DefineVueComponent<GridModel> =  vueDefineComponent({
         },
         getContentTable(): Object {
             return this.ej2Instances.getContentTable();
+        },
+        getCurrentMatch(): Object {
+            return this.ej2Instances.getCurrentMatch();
         },
         getCurrentViewRecords(): Object[] {
             return this.ej2Instances.getCurrentViewRecords();
@@ -437,6 +440,9 @@ export let GridComponent: DefineVueComponent<GridModel> =  vueDefineComponent({
         getPrimaryKeyFieldNames(): string[] {
             return this.ej2Instances.getPrimaryKeyFieldNames();
         },
+        getQueryFilter(): string {
+            return this.ej2Instances.getQueryFilter();
+        },
         getRowByIndex(index: number): Object {
             return this.ej2Instances.getRowByIndex(index);
         },
@@ -484,9 +490,6 @@ export let GridComponent: DefineVueComponent<GridModel> =  vueDefineComponent({
         },
         getVisibleColumns(): Object[] {
             return this.ej2Instances.getVisibleColumns();
-        },
-        getWebMcpTools(toolNames?: string[]): Object[] {
-            return this.ej2Instances.getWebMcpTools(toolNames);
         },
         goToMatch(matchNumber: number): void {
             return this.ej2Instances.goToMatch(matchNumber);
@@ -755,14 +758,15 @@ export type GridComponent = typeof ComponentBase & {
     addRecordAsync(data?: Object, index?: number): Object;
     addShimmerEffect(): void;
     applyAdvancedFilter(rule?: Object): void;
+    applyQueryFilter(query?: string): boolean;
     autoFitColumns(fieldNames?: string | string[], startRowIndex?: number, endRowIndex?: number): void;
     batchAsyncUpdate(changes: Object): void;
     batchUpdate(changes: Object): void;
     calculatePageSizeByParentHeight(containerHeight: number | string): number;
     changeDataSource(dataSource?: Object | Object | Object, columns?: Object[] | string[] | Object[], properties?: Object): void;
-    clearActiveMatch(): void;
     clearAdvancedFilter(): void;
     clearCellSelection(): void;
+    clearCurrentMatch(): void;
     clearFiltering(fields?: string[]): void;
     clearFilteringAsync(fields?: string[]): Object;
     clearFind(): void;
@@ -801,7 +805,6 @@ export type GridComponent = typeof ComponentBase & {
     findPrevious(): void;
     flashCells(options: Object): void;
     freezeRefresh(): void;
-    getActiveMatch(): Object;
     getAdvancedFilter(): Object | null;
     getBatchChanges(): Object;
     getCellFormula(primaryKeyValue: number | string, field: string): string | undefined;
@@ -817,6 +820,7 @@ export type GridComponent = typeof ComponentBase & {
     getColumns(isRefresh?: boolean): Object[];
     getContent(): Object;
     getContentTable(): Object;
+    getCurrentMatch(): Object;
     getCurrentViewRecords(): Object[];
     getDataModule(): Object;
     getDataRows(): Object[];
@@ -851,6 +855,7 @@ export type GridComponent = typeof ComponentBase & {
     getPersistColumns(): string;
     getPredicateFromRule(rule: Object): Object | null;
     getPrimaryKeyFieldNames(): string[];
+    getQueryFilter(): string;
     getRowByIndex(index: number): Object;
     getRowIndexByPrimaryKey(value: string | Object | number): number;
     getRowInfo(target: Object | Object): Object;
@@ -867,7 +872,6 @@ export type GridComponent = typeof ComponentBase & {
     getTotalMatches(): number;
     getUidByColumnField(field: string): string;
     getVisibleColumns(): Object[];
-    getWebMcpTools(toolNames?: string[]): Object[];
     goToMatch(matchNumber: number): void;
     goToPage(pageNo: number): void;
     goToPageAsync(pageNo: number): Object;

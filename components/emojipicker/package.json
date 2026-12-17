@@ -1,0 +1,27 @@
+{
+	"name": "@syncfusion/ej2-vue-emoji-picker",
+	"version": "36.1.1",
+	"description": "Essential JS 2 EmojiPicker component for Vue",
+	"author": "Syncfusion Inc.",
+	"license": "SEE LICENSE IN license",
+	"keywords": [
+		"vue-emoji-picker",
+		"vue-emojipicker"
+	],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/syncfusion/ej2-vue-ui-components.git"
+	},
+	"main": "./dist/ej2-vue-emoji-picker.umd.min.js",
+	"module": "./index.js",
+	"es2015": "dist/es6/ej2-vue-emoji-picker.es2015.js",
+	"readme": "ReadMe.md",
+	"dependencies": {
+		"@syncfusion/ej2-base": "*",
+		"@syncfusion/ej2-vue-base": "*",
+		"@syncfusion/ej2-emoji-picker": "*"
+	},
+	"scripts": {
+		"build": "gulp build"
+	}
+}
