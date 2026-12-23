@@ -2,6 +2,30 @@
 
 ## [Unreleased]
 
+## 35.1.46 (2026-11-11)
+
+### Spreadsheet
+
+#### Bug fixes
+
+- `#I881010` - Issue with "selection misalignment due to a thick top border when using merged cells with lesser row height" has been resolved.
+
+## 35.1.41 (2026-10-20)
+
+### Spreadsheet
+
+#### Bug fixes
+
+- `#I876660` - Issue with "previously hidden file menu items become visible after adding a cell comment and opening the comments review pane" has been resolved.
+
+## 35.1.40 (2026-10-13)
+
+### Spreadsheet
+
+#### Features
+
+- Introduced client-side import and export support in Spreadsheet, enabling to open and save `.xlsx` files directly on the client side without requiring server-side `openUrl` and `saveUrl` endpoints.
+
 ## 32.1.20 (2025-12-23)
 
 ### Spreadsheet
@@ -380,7 +404,7 @@
 - `SF-367009` - Scrolling is not proper after filtering the data with freeze row issue resolved.
 - `SF-362961` - Formula cell reference not updated properly for other sheets while inserting rows issue resolved.
 - `SF-362920` - Cell value is updated while selecting the find next button issue resolved.
-- `SF-362962` - Undo and redo actions show invalid expressions in some cases issue resolved.
+- `SF-362962` - Undo and redo actions show invalid expressions in some cases issue resolved.
 - `SF-359655` - Improvement for find and replace functionality with locked cells provided.
 - `SF-362996` - Invalid error when formula range is updated issue resolved.
 
@@ -663,7 +687,7 @@
 - `I321503` - Formula value not updated while changing its dependent cell, Add / delete rows and columns not updated the formula reference, Renamed sheet not updated in formula reference and Alignment issues while switching between sheets issues resolved.
 - `I339957` - Copy method not working while pasting the copied data using `ctrl+v` action issue resolved.
 - `I339531` - Insert column and cut / paste column actions not updated the range data issue resolved.
-- `I338070` - Merged cells copy and paste the whole row issue has been fixed.
+- `I338070` - Merged cells copy and paste the whole row issue has been fixed.
 
 ## 19.2.60 (2021-09-07)
 
@@ -672,7 +696,7 @@
 #### New Features
 
 - `I329743` - Provided the support to use a defined name as the source for the list type data validation.
-- `I334078` - Provided the support to get information about the width of the column and the height of the row.
+- `I334078` - Provided the support to get information about the width of the column and the height of the row.
 
 #### Bug Fixes
 

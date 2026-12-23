@@ -190,6 +190,18 @@ export let PptxEditorComponent: DefineVueComponent<PptxEditorModel> =  vueDefine
         hideRibbonTab(tabId: string): void {
             return this.ej2Instances.hideRibbonTab(tabId);
         },
+        insertPictureFile(file: Object): Object {
+            return this.ej2Instances.insertPictureFile(file);
+        },
+        insertShape(presetId: string): void {
+            return this.ej2Instances.insertShape(presetId);
+        },
+        insertTable(rows: number, columns: number): void {
+            return this.ej2Instances.insertTable(rows, columns);
+        },
+        insertTextBox(): void {
+            return this.ej2Instances.insertTextBox();
+        },
         load(source: Object): Object {
             return this.ej2Instances.load(source);
         },
@@ -198,6 +210,9 @@ export let PptxEditorComponent: DefineVueComponent<PptxEditorModel> =  vueDefine
         },
         nextSlide(): void {
             return this.ej2Instances.nextSlide();
+        },
+        onEditingHistoryChanged(): void {
+            return this.ej2Instances.onEditingHistoryChanged();
         },
         openFromArrayBuffer(data: Object | Object, fileName?: string): Object {
             return this.ej2Instances.openFromArrayBuffer(data, fileName);
@@ -298,9 +313,14 @@ export type PptxEditorComponent = typeof ComponentBase & {
     hideRibbonGroup(groupId: string): void;
     hideRibbonItem(itemId: string): void;
     hideRibbonTab(tabId: string): void;
+    insertPictureFile(file: Object): Object;
+    insertShape(presetId: string): void;
+    insertTable(rows: number, columns: number): void;
+    insertTextBox(): void;
     load(source: Object): Object;
     newPresentation(): Object;
     nextSlide(): void;
+    onEditingHistoryChanged(): void;
     openFromArrayBuffer(data: Object | Object, fileName?: string): Object;
     openFromBase64(data: string, fileName?: string): Object;
     openFromBlob(blob: Object, fileName?: string): Object;

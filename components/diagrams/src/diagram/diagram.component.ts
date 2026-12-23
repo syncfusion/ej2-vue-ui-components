@@ -13,7 +13,7 @@ import { PortsDirective, PortDirective, PortsPlugin, PortPlugin } from './ports.
 import { NodesDirective, NodeDirective, NodesPlugin, NodePlugin } from './nodes.directive'
 
 
-export const properties: string[] = ['isLazyUpdate', 'plugins', 'addInfo', 'annotationTemplate', 'backgroundColor', 'bridgeDirection', 'commandManager', 'connectorDefaults', 'connectors', 'constraints', 'contextMenuSettings', 'customCursor', 'dataSourceSettings', 'diagramSettings', 'drawingObject', 'enableCollaborativeEditing', 'enableConnectorSplit', 'enablePersistence', 'enableRtl', 'fixedUserHandleTemplate', 'getConnectorDefaults', 'getCustomCursor', 'getCustomProperty', 'getCustomTool', 'getDescription', 'getNodeDefaults', 'height', 'historyManager', 'layers', 'layout', 'locale', 'mode', 'model', 'nodeDefaults', 'nodeTemplate', 'nodes', 'pageSettings', 'rulerSettings', 'scrollSettings', 'segmentThumbShape', 'segmentThumbSize', 'selectedItems', 'serializationSettings', 'setNodeTemplate', 'snapSettings', 'tool', 'tooltip', 'updateSelection', 'userHandleTemplate', 'width', 'animationComplete', 'click', 'collectionChange', 'commandExecute', 'connectionChange', 'contextMenuBeforeItemRender', 'contextMenuClick', 'contextMenuOpen', 'created', 'dataLoaded', 'diagramExporting', 'diagramImporting', 'doubleClick', 'dragEnter', 'dragLeave', 'dragOver', 'drop', 'elementDraw', 'expandStateChange', 'fixedUserHandleClick', 'historyChange', 'historyStateChange', 'keyDown', 'keyUp', 'layoutUpdated', 'load', 'loaded', 'mouseEnter', 'mouseLeave', 'mouseOver', 'mouseWheel', 'onFixedUserHandleMouseDown', 'onFixedUserHandleMouseEnter', 'onFixedUserHandleMouseLeave', 'onFixedUserHandleMouseUp', 'onImageLoad', 'onUserHandleMouseDown', 'onUserHandleMouseEnter', 'onUserHandleMouseLeave', 'onUserHandleMouseUp', 'positionChange', 'propertyChange', 'rotateChange', 'scrollChange', 'segmentChange', 'segmentCollectionChange', 'selectionChange', 'sizeChange', 'sourcePointChange', 'targetPointChange', 'textEdit', 'erEntityChanged'];
+export const properties: string[] = ['isLazyUpdate', 'plugins', 'addInfo', 'annotationTemplate', 'backgroundColor', 'bridgeDirection', 'commandManager', 'connectorDefaults', 'connectors', 'constraints', 'contextMenuSettings', 'customCursor', 'dataSourceSettings', 'diagramSettings', 'drawingObject', 'enableCollaborativeEditing', 'enableConnectorSplit', 'enablePersistence', 'enableRtl', 'fixedUserHandleTemplate', 'getConnectorDefaults', 'getCustomCursor', 'getCustomProperty', 'getCustomTool', 'getDescription', 'getNodeDefaults', 'height', 'historyManager', 'layers', 'layout', 'locale', 'mode', 'model', 'nodeDefaults', 'nodeTemplate', 'nodes', 'pageSettings', 'rulerSettings', 'scrollSettings', 'segmentThumbShape', 'segmentThumbSize', 'selectedItems', 'serializationSettings', 'setNodeTemplate', 'snapSettings', 'tool', 'tooltip', 'umlCommunicationDiagramModel', 'umlStateMachineDiagramModel', 'updateSelection', 'userHandleTemplate', 'width', 'animationComplete', 'click', 'collectionChange', 'commandExecute', 'connectionChange', 'contextMenuBeforeItemRender', 'contextMenuClick', 'contextMenuOpen', 'created', 'dataLoaded', 'diagramExporting', 'diagramImporting', 'doubleClick', 'dragEnter', 'dragLeave', 'dragOver', 'drop', 'elementDraw', 'expandStateChange', 'fixedUserHandleClick', 'historyChange', 'historyStateChange', 'keyDown', 'keyUp', 'layoutUpdated', 'load', 'loaded', 'mouseEnter', 'mouseLeave', 'mouseOver', 'mouseWheel', 'onFixedUserHandleMouseDown', 'onFixedUserHandleMouseEnter', 'onFixedUserHandleMouseLeave', 'onFixedUserHandleMouseUp', 'onImageLoad', 'onUserHandleMouseDown', 'onUserHandleMouseEnter', 'onUserHandleMouseLeave', 'onUserHandleMouseUp', 'positionChange', 'propertyChange', 'rotateChange', 'scrollChange', 'segmentChange', 'segmentCollectionChange', 'selectionChange', 'sizeChange', 'sourcePointChange', 'stateMachineElementChange', 'stateMachineValidation', 'targetPointChange', 'textEdit', 'erEntityChanged'];
 export const modelProps: string[] = [];
 
 export const testProp: any = getProps({props: properties});
@@ -110,6 +110,9 @@ export let DiagramComponent: DefineVueComponent<DiagramModel> =  vueDefineCompon
         addChildToUmlNode(node: Object, child: Object | Object | Object, umlChildType: Object): void {
             return this.ej2Instances.addChildToUmlNode(node, child, umlChildType);
         },
+        addCommunicationElement(type: Object, element: Object): boolean {
+            return this.ej2Instances.addCommunicationElement(type, element);
+        },
         addConnector(obj: Object): Object {
             return this.ej2Instances.addConnector(obj);
         },
@@ -157,6 +160,9 @@ export let DiagramComponent: DefineVueComponent<DiagramModel> =  vueDefineCompon
         },
         addProcess(process: Object, parentId: string): void {
             return this.ej2Instances.addProcess(process, parentId);
+        },
+        addStateMachineElement(elementType: Object, element: Object, owner?: Object): void {
+            return this.ej2Instances.addStateMachineElement(elementType, element, owner);
         },
         addTextAnnotation(annotation: Object, node: Object): void {
             return this.ej2Instances.addTextAnnotation(annotation, node);
@@ -281,6 +287,9 @@ export let DiagramComponent: DefineVueComponent<DiagramModel> =  vueDefineCompon
         getParentId(id: string): string {
             return this.ej2Instances.getParentId(id);
         },
+        getStateMachineElement(elementType: Object, id: string): Object | undefined {
+            return this.ej2Instances.getStateMachineElement(elementType, id);
+        },
         getTool(action: string): Object {
             return this.ej2Instances.getTool(action);
         },
@@ -344,6 +353,9 @@ export let DiagramComponent: DefineVueComponent<DiagramModel> =  vueDefineCompon
         removeChildFromGroup(group: Object, child: string | Object | Object): void {
             return this.ej2Instances.removeChildFromGroup(group, child);
         },
+        removeCommunicationElement(type: Object, id: string): boolean {
+            return this.ej2Instances.removeCommunicationElement(type, id);
+        },
         removeConstraints(constraintsType: number, constraintsValue: number): number {
             return this.ej2Instances.removeConstraints(constraintsType, constraintsValue);
         },
@@ -370,6 +382,9 @@ export let DiagramComponent: DefineVueComponent<DiagramModel> =  vueDefineCompon
         },
         removeProcess(id: string): void {
             return this.ej2Instances.removeProcess(id);
+        },
+        removeStateMachineElement(elementType: Object, id: string): void {
+            return this.ej2Instances.removeStateMachineElement(elementType, id);
         },
         reset(): void {
             return this.ej2Instances.reset();
@@ -434,6 +449,9 @@ export let DiagramComponent: DefineVueComponent<DiagramModel> =  vueDefineCompon
         undo(): void {
             return this.ej2Instances.undo();
         },
+        updateCommunicationElement(type: Object, element: Object): boolean {
+            return this.ej2Instances.updateCommunicationElement(type, element);
+        },
         updateData(node?: Object | Object): object {
             return this.ej2Instances.updateData(node);
         },
@@ -443,8 +461,14 @@ export let DiagramComponent: DefineVueComponent<DiagramModel> =  vueDefineCompon
         updateGradient(newProp: Object, oldProp: Object, nodeObj: Object): void {
             return this.ej2Instances.updateGradient(newProp, oldProp, nodeObj);
         },
+        updateStateMachineElement(elementType: Object, id: string, changes: Object): void {
+            return this.ej2Instances.updateStateMachineElement(elementType, id, changes);
+        },
         updateViewPort(): void {
             return this.ej2Instances.updateViewPort();
+        },
+        validateStateMachine(): Object[] {
+            return this.ej2Instances.validateStateMachine();
         },
         zoom(factor: number, focusedPoint?: Object): void {
             return this.ej2Instances.zoom(factor, focusedPoint);
@@ -474,6 +498,7 @@ export type DiagramComponent = typeof ComponentBase & {
     add(obj: Object | Object, group?: boolean): Object | Object;
     addChildToGroup(group: Object, child: string | Object | Object): void;
     addChildToUmlNode(node: Object, child: Object | Object | Object, umlChildType: Object): void;
+    addCommunicationElement(type: Object, element: Object): boolean;
     addConnector(obj: Object): Object;
     addConnectorLabels(obj: Object, labels: Object[]): void;
     addConstraints(constraintsType: number, constraintsValue: number): number;
@@ -490,6 +515,7 @@ export type DiagramComponent = typeof ComponentBase & {
     addPhases(node: Object, phases: Object[]): void;
     addPorts(obj: Object | Object, ports: Object[] | Object[]): void;
     addProcess(process: Object, parentId: string): void;
+    addStateMachineElement(elementType: Object, element: Object, owner?: Object): void;
     addTextAnnotation(annotation: Object, node: Object): void;
     align(option: Object, objects?: undefined[], type?: Object): void;
     bringIntoView(bound: Object): void;
@@ -531,6 +557,7 @@ export type DiagramComponent = typeof ComponentBase & {
     getNodeObject(id: string): Object;
     getObject(name: string): Object;
     getParentId(id: string): string;
+    getStateMachineElement(elementType: Object, id: string): Object | undefined;
     getTool(action: string): Object;
     getWrapper(nodes: Object, id: string): Object;
     group(): void;
@@ -552,6 +579,7 @@ export type DiagramComponent = typeof ComponentBase & {
     refreshTemplate(element?: Object | Object | Object | Object | Object | string | string[], parent?: Object | Object): boolean;
     remove(obj?: Object | Object): void;
     removeChildFromGroup(group: Object, child: string | Object | Object): void;
+    removeCommunicationElement(type: Object, id: string): boolean;
     removeConstraints(constraintsType: number, constraintsValue: number): number;
     removeData(node?: Object | Object): object;
     removeErField(node: Object, field: Object): boolean;
@@ -561,6 +589,7 @@ export type DiagramComponent = typeof ComponentBase & {
     removePhase(node: Object, phase: Object): void;
     removePorts(obj: Object | Object, ports: Object[] | Object[]): void;
     removeProcess(id: string): void;
+    removeStateMachineElement(elementType: Object, id: string): void;
     reset(): void;
     resetSegments(): void;
     rotate(obj: Object | Object | Object, angle: number, pivot?: Object, rotateUsingHandle?: boolean): boolean;
@@ -582,10 +611,13 @@ export type DiagramComponent = typeof ComponentBase & {
     unGroup(): void;
     unSelect(obj: Object | Object): void;
     undo(): void;
+    updateCommunicationElement(type: Object, element: Object): boolean;
     updateData(node?: Object | Object): object;
     updateFromModel(): void;
     updateGradient(newProp: Object, oldProp: Object, nodeObj: Object): void;
+    updateStateMachineElement(elementType: Object, id: string, changes: Object): void;
     updateViewPort(): void;
+    validateStateMachine(): Object[];
     zoom(factor: number, focusedPoint?: Object): void;
     zoomTo(options: Object): void
 };

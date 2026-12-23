@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## 36.1.30 (2026-12-23)
+
+### Schedule
+
+#### Bug fixes
+
+- `#I895444` - Fixed an issue where a script error occurred, in Timeline views with grouped resources when the resources were rebound or the Scheduler was resized while resource data was still loading.
+
+- `#FB76926`- Fixed an issue where the built-in toolbar items (`Previous`, `Next`, `Today`, `NewEvent`, `DateRangeText`, and `Views`) stopped working when a custom `cssClass` was set on them in `toolbarItems`. The custom class is now added to the built-in class instead of replacing it.
+
 ## 36.1.28 (2026-12-17)
 
 ### Schedule
