@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## 36.1.32 (2026-12-29)
+
+### Spreadsheet
+
+#### Bug fixes
+
+- `#I901481` - Issue with "`NPV` formula returning incorrect results when passing multiple cell ranges as the cash flow argument" has been resolved.
+
 ## 35.1.46 (2026-11-11)
 
 ### Spreadsheet

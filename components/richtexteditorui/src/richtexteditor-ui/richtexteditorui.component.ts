@@ -163,6 +163,9 @@ export let RichTextEditorUIComponent: DefineVueComponent<RichTextEditorUIModel> 
         getMarkdown(): string {
             return this.ej2Instances.getMarkdown();
         },
+        getSelection(): string {
+            return this.ej2Instances.getSelection();
+        },
         getText(): string {
             return this.ej2Instances.getText();
         },
@@ -208,6 +211,7 @@ export type RichTextEditorUIComponent = typeof ComponentBase & {
     getDocument(): Object | null;
     getHtml(): string;
     getMarkdown(): string;
+    getSelection(): string;
     getText(): string;
     reset(): void;
     save(): void;

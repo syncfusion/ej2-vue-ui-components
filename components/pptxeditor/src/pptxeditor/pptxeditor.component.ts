@@ -238,6 +238,9 @@ export let PptxEditorComponent: DefineVueComponent<PptxEditorModel> =  vueDefine
         renderThumbnailSlide(index: number, contentHost: Object): Object {
             return this.ej2Instances.renderThumbnailSlide(index, contentHost);
         },
+        requestSlideNotes(index: number): Object {
+            return this.ej2Instances.requestSlideNotes(index);
+        },
         retryLoad(): Object {
             return this.ej2Instances.retryLoad();
         },
@@ -329,6 +332,7 @@ export type PptxEditorComponent = typeof ComponentBase & {
     previousSlide(): void;
     print(printWindow?: Object): void;
     renderThumbnailSlide(index: number, contentHost: Object): Object;
+    requestSlideNotes(index: number): Object;
     retryLoad(): Object;
     setZoom(percent: number): void;
     showNotes(): void;
